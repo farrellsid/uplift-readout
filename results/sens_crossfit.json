@@ -1,0 +1,190 @@
+{
+  "label": "post hoc",
+  "finding": "AIPW 0.007496 vs raw 0.010430 on the test half",
+  "note": "Both schemes use the same LightGBM nuisance settings, the same five folds' worth of fits and the same clipped logistic e-hat; only the fold membership differs. The raw difference in visit rates is a property of the data, so it is shared by both.",
+  "B": 200,
+  "seed": 20261222,
+  "folds": 5,
+  "rate_method": "qini",
+  "n_rows": 6989796,
+  "n_clusters": 6177567,
+  "n_treated": 5941059,
+  "n_control": 1048737,
+  "raw_difference": {
+    "estimate": 0.010430451840049156,
+    "se": 0.0002066252736882895,
+    "se_kind": "independent-rows SE of a difference in two means",
+    "se_cluster": 0.000222836333493543,
+    "visit_rate_treated": 0.04850768187961103,
+    "visit_rate_control": 0.03807723003956187
+  },
+  "arms": {
+    "kf": {
+      "ate_aipw": 0.007496344683364362,
+      "mu1_treated": 0.048507542043441036,
+      "mu1_control": 0.04440351448633524,
+      "mu0_treated": 0.04082252641167658,
+      "mu0_control": 0.038086572947257175,
+      "raw_minus_ate": 0.0029341071566847936,
+      "raw_minus_ate_in_se": 14.200136819231153,
+      "fold_scheme": "KFold(5, shuffle=True) -- the pre-registered scheme, not grouped",
+      "rate_qini": {
+        "causal_forest": 0.002027693314523952,
+        "t_learner": 0.0023145535252674853,
+        "class_transform": 0.0021378808939757216,
+        "exposure": 0.0030958646003480667
+      },
+      "delta_exp": {
+        "p1": {
+          "estimate": -0.0010681712858241145,
+          "se": 7.247966436057448e-05,
+          "z": -14.737530799123697,
+          "ci_lo": -0.0012102288175823918,
+          "ci_hi": -0.0009261137540658372
+        },
+        "p2": {
+          "estimate": -0.0007813110750805813,
+          "se": 7.256169466560958e-05,
+          "z": -10.767541726818042,
+          "ci_lo": -0.0009235293832823683,
+          "ci_hi": -0.0006390927668787944
+        },
+        "p3": {
+          "estimate": -0.0009579837063723451,
+          "se": 5.6206424482571574e-05,
+          "z": -17.04402504146827,
+          "ci_lo": -0.0010681462740579557,
+          "ci_hi": -0.0008478211386867344
+        }
+      }
+    },
+    "gkf": {
+      "ate_aipw": 0.007501320710699839,
+      "mu1_treated": 0.04851014885132632,
+      "mu1_control": 0.0444035859105628,
+      "mu0_treated": 0.040822460187294046,
+      "mu0_control": 0.03809202858131466,
+      "raw_minus_ate": 0.0029291311293493166,
+      "raw_minus_ate_in_se": 14.176054444182572,
+      "fold_scheme": "GroupKFold(5, shuffle=True) grouped by the feature-vector hash",
+      "rate_qini": {
+        "causal_forest": 0.0020284591695738314,
+        "t_learner": 0.0023087766821281116,
+        "class_transform": 0.002137904084492938,
+        "exposure": 0.0030973488023002026
+      },
+      "delta_exp": {
+        "p1": {
+          "estimate": -0.0010688896327263712,
+          "se": 7.225153541451167e-05,
+          "z": -14.79400578263262,
+          "ci_lo": -0.0012105000399665344,
+          "ci_hi": -0.0009272792254862081
+        },
+        "p2": {
+          "estimate": -0.000788572120172091,
+          "se": 7.272289382103346e-05,
+          "z": -10.843519540252593,
+          "ci_lo": -0.000931106372912847,
+          "ci_hi": -0.000646037867431335
+        },
+        "p3": {
+          "estimate": -0.0009594447178072644,
+          "se": 5.662628741235308e-05,
+          "z": -16.943450853851324,
+          "ci_lo": -0.0010704302017136903,
+          "ci_hi": -0.0008484592339008386
+        }
+      }
+    }
+  },
+  "gkf_minus_kf": {
+    "p1": {
+      "estimate": -7.183469022567328e-07,
+      "se": 4.23491163624394e-06,
+      "z": -0.1696250037684032,
+      "ci_lo": -9.018621187004445e-06,
+      "ci_hi": 7.58192738249098e-06
+    },
+    "p2": {
+      "estimate": -7.261045091509679e-06,
+      "se": 4.696907554247044e-06,
+      "z": -1.5459203758319848,
+      "ci_lo": -1.6466814736547997e-05,
+      "ci_hi": 1.9447245535286373e-06
+    },
+    "p3": {
+      "estimate": -1.4610114349193279e-06,
+      "se": 4.348022658388466e-06,
+      "z": -0.3360174382027787,
+      "ci_lo": -9.982979249324824e-06,
+      "ci_hi": 7.060956379486168e-06
+    }
+  },
+  "criteo_label": "subsampled data, not real incrementality",
+  "citation": "Diemert, Betlei, Renaudin & Amini (2018), 'A Large Scale Benchmark for Uplift Modeling', AdKDD & TargetAd workshop, KDD 2018; CC BY-NC-SA 4.0",
+  "metrics": {
+    "fx_c1_sens_n_rows": 6989796,
+    "fx_c1_sens_n_clusters": 6177567,
+    "fx_c1_sens_B": 200,
+    "fx_c1_raw_diff": 0.010430451840049156,
+    "fx_c1_raw_diff_se": 0.0002066252736882895,
+    "fx_c1_raw_diff_se_cluster": 0.000222836333493543,
+    "fx_c1_kf_ate_aipw": 0.007496344683364362,
+    "fx_c1_kf_mu1_treated": 0.048507542043441036,
+    "fx_c1_kf_mu1_control": 0.04440351448633524,
+    "fx_c1_kf_mu0_treated": 0.04082252641167658,
+    "fx_c1_kf_mu0_control": 0.038086572947257175,
+    "fx_c1_kf_raw_minus_ate": 0.0029341071566847936,
+    "fx_c1_kf_raw_minus_ate_in_se": 14.200136819231153,
+    "fx_c1_kf_rate_qini_causal_forest": 0.002027693314523952,
+    "fx_c1_kf_rate_qini_t_learner": 0.0023145535252674853,
+    "fx_c1_kf_rate_qini_class_transform": 0.0021378808939757216,
+    "fx_c1_kf_rate_qini_exposure": 0.0030958646003480667,
+    "fx_c1_kf_p1_delta_exp": -0.0010681712858241145,
+    "fx_c1_kf_p1_delta_exp_se": 7.247966436057448e-05,
+    "fx_c1_kf_p1_delta_exp_ci_lo": -0.0012102288175823918,
+    "fx_c1_kf_p1_delta_exp_ci_hi": -0.0009261137540658372,
+    "fx_c1_kf_p2_delta_exp": -0.0007813110750805813,
+    "fx_c1_kf_p2_delta_exp_se": 7.256169466560958e-05,
+    "fx_c1_kf_p2_delta_exp_ci_lo": -0.0009235293832823683,
+    "fx_c1_kf_p2_delta_exp_ci_hi": -0.0006390927668787944,
+    "fx_c1_kf_p3_delta_exp": -0.0009579837063723451,
+    "fx_c1_kf_p3_delta_exp_se": 5.6206424482571574e-05,
+    "fx_c1_kf_p3_delta_exp_ci_lo": -0.0010681462740579557,
+    "fx_c1_kf_p3_delta_exp_ci_hi": -0.0008478211386867344,
+    "fx_c1_gkf_ate_aipw": 0.007501320710699839,
+    "fx_c1_gkf_mu1_treated": 0.04851014885132632,
+    "fx_c1_gkf_mu1_control": 0.0444035859105628,
+    "fx_c1_gkf_mu0_treated": 0.040822460187294046,
+    "fx_c1_gkf_mu0_control": 0.03809202858131466,
+    "fx_c1_gkf_raw_minus_ate": 0.0029291311293493166,
+    "fx_c1_gkf_raw_minus_ate_in_se": 14.176054444182572,
+    "fx_c1_gkf_rate_qini_causal_forest": 0.0020284591695738314,
+    "fx_c1_gkf_rate_qini_t_learner": 0.0023087766821281116,
+    "fx_c1_gkf_rate_qini_class_transform": 0.002137904084492938,
+    "fx_c1_gkf_rate_qini_exposure": 0.0030973488023002026,
+    "fx_c1_gkf_p1_delta_exp": -0.0010688896327263712,
+    "fx_c1_gkf_p1_delta_exp_se": 7.225153541451167e-05,
+    "fx_c1_gkf_p1_delta_exp_ci_lo": -0.0012105000399665344,
+    "fx_c1_gkf_p1_delta_exp_ci_hi": -0.0009272792254862081,
+    "fx_c1_gkf_p2_delta_exp": -0.000788572120172091,
+    "fx_c1_gkf_p2_delta_exp_se": 7.272289382103346e-05,
+    "fx_c1_gkf_p2_delta_exp_ci_lo": -0.000931106372912847,
+    "fx_c1_gkf_p2_delta_exp_ci_hi": -0.000646037867431335,
+    "fx_c1_gkf_p3_delta_exp": -0.0009594447178072644,
+    "fx_c1_gkf_p3_delta_exp_se": 5.662628741235308e-05,
+    "fx_c1_gkf_p3_delta_exp_ci_lo": -0.0010704302017136903,
+    "fx_c1_gkf_p3_delta_exp_ci_hi": -0.0008484592339008386,
+    "fx_c1_gkf_minus_kf_p1_delta_exp": -7.183469022567328e-07,
+    "fx_c1_gkf_minus_kf_p1_delta_exp_se": 4.23491163624394e-06,
+    "fx_c1_gkf_minus_kf_p2_delta_exp": -7.261045091509679e-06,
+    "fx_c1_gkf_minus_kf_p2_delta_exp_se": 4.696907554247044e-06,
+    "fx_c1_gkf_minus_kf_p3_delta_exp": -1.4610114349193279e-06,
+    "fx_c1_gkf_minus_kf_p3_delta_exp_se": 4.348022658388466e-06
+  },
+  "limit": null,
+  "scores_path": "data\\processed\\c1_scores.parquet",
+  "gkf_scores_path": "data\\processed\\c1_scores_gkf.parquet",
+  "seconds": 2379.5
+}

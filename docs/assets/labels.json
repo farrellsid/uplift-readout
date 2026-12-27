@@ -1,0 +1,19 @@
+{
+  "michigan_label": "A re-analysis of Gerber, Green & Larimer (2008); heterogeneity in this trial was first shown by Künzel et al. (2019).",
+  "michigan_election": "One primary election, Michigan, August 2006.",
+  "michigan_aggregates": "Aggregates only; no individual records are shown or re-hosted.",
+  "michigan_citation": "Gerber, Green & Larimer (2008), \"Social Pressure and Voter Turnout: Evidence from a Large-Scale Field Experiment\", American Political Science Review 102(1). Data: Yale Dataverse, doi:10.60600/YU/CGMWNW. Licence: CC0 1.0.",
+  "criteo_label": "Criteo panel: subsampled data, not real incrementality; features are anonymous.",
+  "criteo_citation": "Diemert, Betlei, Renaudin & Amini (2018), \"A Large Scale Benchmark for Uplift Modeling\", AdKDD & TargetAd workshop, KDD 2018. Licence: CC BY-NC-SA 4.0.",
+  "code_licence": "Code: MIT. Published aggregates from the Criteo panel: CC BY-NC-SA 4.0.",
+  "rules": [
+    "The voter file is never re-hosted. It is downloaded from Dataverse by DOI (doi:10.60600/YU/CGMWNW) and checked against a SHA-256 hash before any run; no individual record is committed, shown or republished anywhere on this page.",
+    "Aggregates only. Every published group holds at least 100 people, and nothing is keyed to a household id, a geographic block, a year of birth or any other identifier. A group that would have fallen under 100 is suppressed and counted, not shrunk to fit.",
+    "No linkage and no re-identification. Nothing here was joined to a voter file or to any other dataset, and no attempt of any kind was made to identify a person.",
+    "Non-partisan wording. The Neighbors mailer is described and quoted exactly as it was sent, and is not characterised here. This trial did not measure backlash, annoyance or any other harm, so no number on this page speaks to it.",
+    "This is not a campaign targeting tool. The page evaluates a randomised trial published in 2008 and run in 2006. It is not offered as, and must not be used as, a way of deciding who receives political mail.",
+    "Canada is named in one line and one line only, after the Michigan trial has been named and never as an opening. The same question of who should be written to exists at home, but the Michigan trial is American and neither trial is evidence about Canada."
+  ],
+  "mailer_quote": "WHAT IF YOUR NEIGHBORS KNEW WHETHER YOU VOTED?\n\nWhy do so many people fail to vote? We've been talking about the problem for years, but it only seems to get worse. This year, we're taking a new approach. We're sending this mailing to you and your neighbors to publicize who does and does not vote.\n\nThe chart shows the names of some of your neighbors, showing which have voted in the past. After the August 8 election, we intend to mail an updated chart. You and your neighbors will all know who voted and who did not.\n\nDO YOUR CIVIC DUTY — VOTE!",
+  "mailer_description": "The letter was followed by a chart of the recipient's own household and nearby households, listing each registered voter's name and whether they had voted in the August 2004 and November 2004 elections, with an empty column for August 2006. That chart is described here and never reproduced."
+}

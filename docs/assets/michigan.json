@@ -1,0 +1,170 @@
+{
+  "B": 1000,
+  "n_test": 114725,
+  "n_train": 114719,
+  "n_households": 59959,
+  "n_blocks": 9999,
+  "features": [
+    "female",
+    "age_2006",
+    "hh_size",
+    "g2000",
+    "g2002",
+    "p2000",
+    "p2002",
+    "p2004"
+  ],
+  "turnout_test_pct": 31.185879276530837,
+  "mailed_share_pct": 16.48725212464589,
+  "ate_pp": 8.445256864519559,
+  "ate_per_1000": 84.45256864519558,
+  "turnout_control_pct": 29.66383083302395,
+  "turnout_neighbors_pct": 37.794822125075264,
+  "published_diff_pp": 8.13099129205131,
+  "rate_qini": {
+    "causal_forest": {
+      "rate_qini": 0.0025185833445897504,
+      "se": 0.0011178770769081643,
+      "ci_lo": 0.0003275845347068362,
+      "ci_hi": 0.004709582154472664
+    },
+    "t_learner": {
+      "rate_qini": 0.005854165046969298,
+      "se": 0.001132597735093964,
+      "ci_lo": 0.0036343142772134918,
+      "ci_hi": 0.008074015816725105
+    },
+    "likely_voter": {
+      "rate_qini": 0.004706488966133036,
+      "se": 0.001085546535159194,
+      "ci_lo": 0.0025788568536787727,
+      "ci_hi": 0.0068341210785873
+    },
+    "random": {
+      "rate_qini": -0.002134506434623311,
+      "se": 0.0010267564453613433,
+      "ci_lo": -0.0041469120884259116,
+      "ci_hi": -0.00012210078082071016
+    }
+  },
+  "tests": [
+    {
+      "id": "m1",
+      "name": "M1 (headline)",
+      "comparator": "uplift model (causal forest) minus likely voters",
+      "estimate": -0.002187905621543286,
+      "se": 0.0014466484862396963,
+      "z": -1.5123961642059673,
+      "p_raw": 0.1304331101508418,
+      "p_holm": 0.2608662203016836,
+      "ci_lo": -0.005023284552862479,
+      "ci_hi": 0.0006474733097759067,
+      "significant": false,
+      "per_1000": -2.187905621543286,
+      "per_1000_ci_lo": -5.023284552862479,
+      "per_1000_ci_hi": 0.6474733097759067
+    },
+    {
+      "id": "m2",
+      "name": "M2",
+      "comparator": "uplift model (causal forest) against random targeting (RATE = 0)",
+      "estimate": 0.0025185833445897504,
+      "se": 0.0011178770769081643,
+      "z": 2.253005627019094,
+      "p_raw": 0.02425879417510601,
+      "p_holm": 0.07277638252531803,
+      "ci_lo": 0.0003275845347068362,
+      "ci_hi": 0.004709582154472664,
+      "significant": false,
+      "per_1000": 2.5185833445897505,
+      "per_1000_ci_lo": 0.32758453470683624,
+      "per_1000_ci_hi": 4.709582154472664
+    },
+    {
+      "id": "m3",
+      "name": "M3",
+      "comparator": "uplift model (T-learner) minus likely voters",
+      "estimate": 0.0011476760808362615,
+      "se": 0.0014078523040864943,
+      "z": 0.8151963650625611,
+      "p_raw": 0.4149599182116239,
+      "p_holm": 0.4149599182116239,
+      "ci_lo": -0.0016116637307249998,
+      "ci_hi": 0.003907015892397523,
+      "significant": false,
+      "per_1000": 1.1476760808362616,
+      "per_1000_ci_lo": -1.6116637307249997,
+      "per_1000_ci_hi": 3.907015892397523
+    }
+  ],
+  "outcome": "null",
+  "outcome_wording": "The likely-voter list is as good. Targeting on predicted uplift did no better than the list a campaign would build anyway, ruling out gains above 11.28 (the 95% upper limit of a post hoc paired comparison -- causal forest minus likely voters, on the same household resamples and seed as the pre-registered run -- in extra votes per 1,000 people at a 20% budget) extra votes per 1,000. The \"who got picked\" bars still show the two lists pick visibly different people, which is itself the finding.",
+  "outcome_wordings": {
+    "positive": "In this trial, the uplift model picks people who gain more from the letter than the likely-voter list does, by [X +/- Y] extra votes per 1,000 at a 20% budget.",
+    "null": "The likely-voter list is as good. Targeting on predicted uplift did no better than the list a campaign would build anyway, ruling out gains above [U] extra votes per 1,000. The \"who got picked\" bars still show the two lists pick visibly different people, which is itself the finding.",
+    "negative": "The likely-voter list targets better here, and the uplift model adds noise. Reported in the same words as Criteo's negative case.",
+    "near_uniform": "This letter works on nearly everyone, so targeting buys little -- which is still a decision, and a cheaper one: mail broadly or not at all."
+  },
+  "u_bound_per_1000": 11.283881598016876,
+  "u_bound_note": "the 95% upper limit of a post hoc paired comparison -- causal forest minus likely voters, on the same household resamples and seed as the pre-registered run -- in extra votes per 1,000 people at a 20% budget",
+  "random_check": {
+    "preregistered_rate_qini": -0.002134506434623311,
+    "percentile": 2.1999999999999997,
+    "percentile_definition": "the percentage of the fresh random orderings whose RATE-Qini is strictly below the pre-registered ordering's",
+    "n_orderings": 500,
+    "mean": 1.2421524136832257e-05,
+    "sd": 0.001070939094565702,
+    "label": "one random ordering (pre-registered); unlucky draw"
+  },
+  "never_claimed": [
+    "that any model here should be used to decide who receives political mail",
+    "that the results transfer to another election, jurisdiction or mailer",
+    "that individual people were identified or could be",
+    "that the trial measured backlash"
+  ],
+  "caveats": [
+    "The 5-fold cross-fit inside the test half uses sklearn KFold(shuffle=True), the machinery the Criteo pre-registration fixes and this addendum adopts unchanged; it does not group by household, so a housemate can sit in the fold their household-mate's outcome model was fitted on. Grouping the folds would be a departure from a committed pre-registration and was not taken. The household bootstrap, which is what the standard errors come from, does group by household.",
+    "The split, the bootstrap and the ranking are all per person. Ranking households and reporting per 1,000 letters is allowed by the addendum as a labelled secondary, if cheap; it is not computed here.",
+    "The trial did not measure backlash, annoyance or any other harm, and no number here speaks to it."
+  ],
+  "label": "A re-analysis of Gerber, Green & Larimer (2008); heterogeneity in this trial was first shown by Künzel et al. (2019).",
+  "s6b_limitation_applies": false,
+  "counts": [
+    {
+      "group": "People in the held-out half (Neighbors letter or no letter)",
+      "n": 114725
+    },
+    {
+      "group": "People in the training half the models were fitted on",
+      "n": 114719
+    },
+    {
+      "group": "Households in the held-out half",
+      "n": 59959
+    },
+    {
+      "group": "Geographic blocks in the held-out half",
+      "n": 9999
+    },
+    {
+      "group": "People mailed at a 20% budget",
+      "n": 22945
+    }
+  ],
+  "budget_k_pct": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "picked_k_pct": 20,
+  "picked_n": 22945,
+  "suppressed_cells": 2,
+  "min_cell": 100
+}

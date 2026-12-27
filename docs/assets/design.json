@@ -1,0 +1,29 @@
+{
+  "looks": 10,
+  "obf_bounds": [
+    6.582,
+    4.654,
+    3.8,
+    3.291,
+    2.943,
+    2.687,
+    2.488,
+    2.327,
+    2.194,
+    2.081
+  ],
+  "naive_bound": 1.959963984540054,
+  "fpr_naive": 0.19307,
+  "fpr_obf": 0.05196,
+  "fpr_naive_criteo": 0.19246,
+  "fpr_obf_criteo": 0.05083,
+  "fpr_target": 0.05,
+  "visit_rate": 0.047041287041853584,
+  "visit_rate_pct": 4.704128704185359,
+  "users_per_arm_per_day": 2000,
+  "split_inflation": 1.961199331401189,
+  "mde_pp": 0.06284042174768018,
+  "dilution_factor": 771.5144448065976,
+  "dilution_ci_lo": 765.1144791163206,
+  "dilution_ci_hi": 778.2217683534257
+}

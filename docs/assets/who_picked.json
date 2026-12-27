@@ -1,0 +1,483 @@
+{
+  "k_pct": 20,
+  "traits": [
+    {
+      "key": "vote_history",
+      "label": "Elections voted in, of the five before 2006"
+    },
+    {
+      "key": "age_band",
+      "label": "Age in 2006"
+    },
+    {
+      "key": "hh_size",
+      "label": "People in the household"
+    }
+  ],
+  "lists": [
+    "population",
+    "causal_forest",
+    "likely_voter",
+    "random"
+  ],
+  "list_labels": {
+    "population": "Everyone in the trial",
+    "causal_forest": "Uplift model",
+    "likely_voter": "Likely voters",
+    "random": "One random ordering (pre-registered)"
+  },
+  "suppressed_cells": 2,
+  "min_cell": 100,
+  "rows": [
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "0",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 7274,
+      "share": 0.06340379167574635
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "1",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 8703,
+      "share": 0.07585966441490521
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "2",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 26907,
+      "share": 0.23453475702767487
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "3",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 45269,
+      "share": 0.3945870560034866
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "4",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 21899,
+      "share": 0.19088254521682282
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "5",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 4673,
+      "share": 0.040732185661364134
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "0",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 340,
+      "share": 0.014818043146655045
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "1",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 1100,
+      "share": 0.04794072782741338
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "2",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 4394,
+      "share": 0.1915014164305949
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "3",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 10710,
+      "share": 0.4667683591196339
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "4",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 5653,
+      "share": 0.24637175855306168
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "5",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 748,
+      "share": 0.0325996949226411
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "2",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 465,
+      "share": 0.02026585312704293
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "3",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 3884,
+      "share": 0.16927435171061234
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "4",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 13858,
+      "share": 0.6039660056657223
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "5",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 4512,
+      "share": 0.19664414905208105
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "0",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 1459,
+      "share": 0.06358683809108738
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "1",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 1742,
+      "share": 0.07592067988668555
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "2",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 5336,
+      "share": 0.232556112442798
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "3",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 9024,
+      "share": 0.3932882981041621
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "4",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 4390,
+      "share": 0.1913270865112225
+    },
+    {
+      "trait": "vote_history",
+      "trait_label": "Elections voted in, of the five before 2006",
+      "band": "5",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 994,
+      "share": 0.043320984964044455
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "18-29",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 11704,
+      "share": 0.10201786881673568
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "30-44",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 27123,
+      "share": 0.23641752015689693
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "45-64",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 59312,
+      "share": 0.5169928088908259
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "65+",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 16586,
+      "share": 0.14457180213554152
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "18-29",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 947,
+      "share": 0.04127260841141861
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "30-44",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 5705,
+      "share": 0.24863804750490304
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "45-64",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 11777,
+      "share": 0.5132708651122249
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "65+",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 4516,
+      "share": 0.19681847897145346
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "18-29",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 774,
+      "share": 0.03373283939856178
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "30-44",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 3545,
+      "share": 0.15449989104380038
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "45-64",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 12271,
+      "share": 0.5348006101547178
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "65+",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 6355,
+      "share": 0.27696665940292003
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "18-29",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 2328,
+      "share": 0.10146001307474395
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "30-44",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 5425,
+      "share": 0.23643495314883417
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "45-64",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 11891,
+      "share": 0.5182392678143386
+    },
+    {
+      "trait": "age_band",
+      "trait_label": "Age in 2006",
+      "band": "65+",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 3301,
+      "share": 0.14386576596208325
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "1",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 15871,
+      "share": 0.13833950751797777
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "2",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 71346,
+      "share": 0.6218871213772064
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "3+",
+      "list": "population",
+      "label": "Everyone in the trial",
+      "n": 27508,
+      "share": 0.23977337110481586
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "1",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 4101,
+      "share": 0.1787317498365657
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "2",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 14946,
+      "share": 0.6513837437350185
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "3+",
+      "list": "causal_forest",
+      "label": "Uplift model",
+      "n": 3898,
+      "share": 0.16988450642841577
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "1",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 3287,
+      "share": 0.1432556112442798
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "2",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 14166,
+      "share": 0.6173894094573982
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "3+",
+      "list": "likely_voter",
+      "label": "Likely voters",
+      "n": 5492,
+      "share": 0.23935497929832208
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "1",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 3208,
+      "share": 0.13981259533667464
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "2",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 14230,
+      "share": 0.6201786881673568
+    },
+    {
+      "trait": "hh_size",
+      "trait_label": "People in the household",
+      "band": "3+",
+      "list": "random",
+      "label": "One random ordering (pre-registered)",
+      "n": 5507,
+      "share": 0.2400087164959686
+    }
+  ]
+}

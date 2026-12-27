@@ -1,0 +1,252 @@
+{
+  "B": 1000,
+  "seed": 20261222,
+  "reproduced": true,
+  "reproduction_tolerance": 1e-09,
+  "reproduction_compared": [
+    "M1-M3 point estimates",
+    "every budget-curve per_1000 point"
+  ],
+  "rate_method": "qini",
+  "ci_level": 0.95,
+  "labels": {
+    "paired": "post hoc: causal forest minus likely voters, extra votes per 1,000 people targeted, at each pre-registered budget, paired on the same household resamples and seed as the pre-registered run; 95% percentile interval (the interval type addendum \u00a76a fixes for budget quantities). Computed after the test half was read.",
+    "random_expected": "post hoc: the expected value of random targeting, which is the AIPW ATE in extra votes per 1,000 and is the same at every budget, with a household-bootstrap 95% percentile interval. A randomly chosen top-k has the population's mean score for any k, so this line is flat; it is not an average over drawn orderings.",
+    "random_draws": "post hoc: RATE-Qini of fresh random orderings over the same AIPW scores, and the percentile the single pre-registered random ordering sits at among them."
+  },
+  "paired": [
+    {
+      "k": 0.05,
+      "k_pct": 5,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": 37.600393284850654,
+      "ci_lo": -6.14328258101071,
+      "ci_hi": 82.77740939211593,
+      "se": 22.818622098909625
+    },
+    {
+      "k": 0.1,
+      "k_pct": 10,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": 1.4969040275280427,
+      "ci_lo": -27.66910085617509,
+      "ci_hi": 35.02669117920611,
+      "se": 16.19116771461229
+    },
+    {
+      "k": 0.15,
+      "k_pct": 15,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -1.9603943560845134,
+      "ci_lo": -30.107028214847503,
+      "ci_hi": 22.181590150595017,
+      "se": 12.838471989030403
+    },
+    {
+      "k": 0.2,
+      "k_pct": 20,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -8.48064077923677,
+      "ci_lo": -29.446315253930578,
+      "ci_hi": 11.283881598016876,
+      "se": 10.386135391270056
+    },
+    {
+      "k": 0.25,
+      "k_pct": 25,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -1.4342162801153773,
+      "ci_lo": -18.822527022755317,
+      "ci_hi": 15.608523432947557,
+      "se": 8.912668006578041
+    },
+    {
+      "k": 0.3,
+      "k_pct": 30,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -2.717750821347023,
+      "ci_lo": -18.048718734635152,
+      "ci_hi": 11.78235190009752,
+      "se": 7.803324848514589
+    },
+    {
+      "k": 0.35,
+      "k_pct": 35,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -4.861307491759962,
+      "ci_lo": -18.73920904031048,
+      "ci_hi": 8.256934983636679,
+      "se": 6.932216848473801
+    },
+    {
+      "k": 0.4,
+      "k_pct": 40,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -5.789021006947226,
+      "ci_lo": -18.356326470584897,
+      "ci_hi": 5.8134469051208075,
+      "se": 6.203849729798139
+    },
+    {
+      "k": 0.45,
+      "k_pct": 45,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -5.437250838768268,
+      "ci_lo": -17.269371131455028,
+      "ci_hi": 5.454540097451238,
+      "se": 5.730091616578529
+    },
+    {
+      "k": 0.5,
+      "k_pct": 50,
+      "comparison": "causal_forest_minus_likely_voter",
+      "per_1000": -5.9608227074361695,
+      "ci_lo": -15.90060736684761,
+      "ci_hi": 4.580762401744323,
+      "se": 5.202305884466551
+    }
+  ],
+  "random_expected": {
+    "per_1000": 84.45256864519558,
+    "ci_lo": 74.87450160946433,
+    "ci_hi": 92.86408472134475,
+    "se": 4.701704886633619,
+    "flat_in_k": true,
+    "by_budget": [
+      {
+        "k": 0.05,
+        "k_pct": 5,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.1,
+        "k_pct": 10,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.15,
+        "k_pct": 15,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.2,
+        "k_pct": 20,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.25,
+        "k_pct": 25,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.3,
+        "k_pct": 30,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.35,
+        "k_pct": 35,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.4,
+        "k_pct": 40,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.45,
+        "k_pct": 45,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      },
+      {
+        "k": 0.5,
+        "k_pct": 50,
+        "per_1000": 84.45256864519558,
+        "ci_lo": 74.87450160946433,
+        "ci_hi": 92.86408472134475
+      }
+    ]
+  },
+  "random_draws": {
+    "n_orderings": 500,
+    "mean": 1.2421524136832257e-05,
+    "sd": 0.001070939094565702,
+    "preregistered_rate_qini": -0.002134506434623311,
+    "percentile": 2.1999999999999997,
+    "percentile_definition": "the percentage of the fresh random orderings whose RATE-Qini is strictly below the pre-registered ordering's"
+  },
+  "preregistered_random_draw": {
+    "rate_qini": -0.002134506434623311,
+    "ci_lo": -0.0041469120884259116,
+    "ci_hi": -0.00012210078082071016,
+    "label": "one random ordering (pre-registered); unlucky draw"
+  },
+  "label": "A re-analysis of Gerber, Green & Larimer (2008); heterogeneity in this trial was first shown by Kunzel et al. (2019).",
+  "metrics": {
+    "fx_mich_reproduced": 1.0,
+    "fx_mich_diff5_cf_likely": 37.600393284850654,
+    "fx_mich_diff5_cf_likely_lo": -6.14328258101071,
+    "fx_mich_diff5_cf_likely_hi": 82.77740939211593,
+    "fx_mich_diff5_cf_likely_se": 22.818622098909625,
+    "fx_mich_diff10_cf_likely": 1.4969040275280427,
+    "fx_mich_diff10_cf_likely_lo": -27.66910085617509,
+    "fx_mich_diff10_cf_likely_hi": 35.02669117920611,
+    "fx_mich_diff10_cf_likely_se": 16.19116771461229,
+    "fx_mich_diff15_cf_likely": -1.9603943560845134,
+    "fx_mich_diff15_cf_likely_lo": -30.107028214847503,
+    "fx_mich_diff15_cf_likely_hi": 22.181590150595017,
+    "fx_mich_diff15_cf_likely_se": 12.838471989030403,
+    "fx_mich_diff20_cf_likely": -8.48064077923677,
+    "fx_mich_diff20_cf_likely_lo": -29.446315253930578,
+    "fx_mich_diff20_cf_likely_hi": 11.283881598016876,
+    "fx_mich_diff20_cf_likely_se": 10.386135391270056,
+    "fx_mich_diff25_cf_likely": -1.4342162801153773,
+    "fx_mich_diff25_cf_likely_lo": -18.822527022755317,
+    "fx_mich_diff25_cf_likely_hi": 15.608523432947557,
+    "fx_mich_diff25_cf_likely_se": 8.912668006578041,
+    "fx_mich_diff30_cf_likely": -2.717750821347023,
+    "fx_mich_diff30_cf_likely_lo": -18.048718734635152,
+    "fx_mich_diff30_cf_likely_hi": 11.78235190009752,
+    "fx_mich_diff30_cf_likely_se": 7.803324848514589,
+    "fx_mich_diff35_cf_likely": -4.861307491759962,
+    "fx_mich_diff35_cf_likely_lo": -18.73920904031048,
+    "fx_mich_diff35_cf_likely_hi": 8.256934983636679,
+    "fx_mich_diff35_cf_likely_se": 6.932216848473801,
+    "fx_mich_diff40_cf_likely": -5.789021006947226,
+    "fx_mich_diff40_cf_likely_lo": -18.356326470584897,
+    "fx_mich_diff40_cf_likely_hi": 5.8134469051208075,
+    "fx_mich_diff40_cf_likely_se": 6.203849729798139,
+    "fx_mich_diff45_cf_likely": -5.437250838768268,
+    "fx_mich_diff45_cf_likely_lo": -17.269371131455028,
+    "fx_mich_diff45_cf_likely_hi": 5.454540097451238,
+    "fx_mich_diff45_cf_likely_se": 5.730091616578529,
+    "fx_mich_diff50_cf_likely": -5.9608227074361695,
+    "fx_mich_diff50_cf_likely_lo": -15.90060736684761,
+    "fx_mich_diff50_cf_likely_hi": 4.580762401744323,
+    "fx_mich_diff50_cf_likely_se": 5.202305884466551,
+    "fx_mich_random_expected": 84.45256864519558,
+    "fx_mich_random_expected_lo": 74.87450160946433,
+    "fx_mich_random_expected_hi": 92.86408472134475,
+    "fx_mich_random_draw_pctile": 2.1999999999999997,
+    "fx_mich_random_draws_mean": 1.2421524136832257e-05,
+    "fx_mich_random_draws_sd": 0.001070939094565702
+  }
+}

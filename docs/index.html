@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets the letter? Two trials, two answers</title>
+<style>
+  :root{
+    --ink:#16202b; --muted:#5b6b7b; --rule:#e2ddd4; --paper:#fbfaf7; --card:#ffffff;
+    --cf:#2f6f4f; --likely:#a24b20; --random:#7b8794; --warn:#8a2b2b; --ok:#2f6f4f;
+    --tag:#4b5a6b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  main{max-width:900px; margin:0 auto; padding:0 20px 80px}
+  header{padding:56px 0 28px; border-bottom:1px solid var(--rule)}
+  .eyebrow{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
+  h1{font-size:40px; line-height:1.15; margin:0 0 12px; letter-spacing:-.02em}
+  h2{font-size:24px; margin:48px 0 6px; letter-spacing:-.01em}
+  h3{font-size:17px; margin:28px 0 6px}
+  .standfirst{font-size:19px; color:#2c3a48; margin:0 0 20px; max-width:62ch}
+  p{max-width:70ch}
+  .labels{list-style:none; padding:0; margin:18px 0 0; display:flex; flex-wrap:wrap; gap:8px}
+  .labels li{
+    font-size:12.5px; color:var(--muted); background:#f1eee7; border:1px solid var(--rule);
+    border-radius:999px; padding:4px 11px;
+  }
+  section{border-top:1px solid var(--rule); padding-top:4px}
+  section:first-of-type{border-top:none}
+  .lede{color:var(--muted); margin:0 0 18px; max-width:70ch}
+  .card{background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:20px; margin:18px 0}
+  .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:6px}
+  button{font:inherit; cursor:pointer}
+  .pick{
+    border:1px solid var(--rule); background:#fff; border-radius:8px; padding:9px 14px;
+    font-size:15px; color:var(--ink);
+  }
+  .pick[aria-pressed="true"]{color:#fff; border-color:transparent}
+  .pick[data-list="causal_forest"][aria-pressed="true"]{background:var(--cf)}
+  .pick[data-list="likely_voter"][aria-pressed="true"]{background:var(--likely)}
+  .pick[data-list="random"][aria-pressed="true"],
+  .pick[data-list="random_expected"][aria-pressed="true"]{background:var(--random)}
+  .slider-row{display:flex; align-items:center; gap:14px; margin:16px 0 6px; flex-wrap:wrap}
+  input[type=range]{flex:1 1 320px; accent-color:var(--cf)}
+  .budget-read{font-size:15px; color:var(--muted)}
+  .budget-read b{color:var(--ink); font-size:17px}
+  .headline-num{font-size:34px; font-weight:600; letter-spacing:-.02em}
+  .unit{font-size:14px; color:var(--muted); font-weight:400}
+  .plain-read{font-size:15.5px; color:#2c3a48; margin:10px 0 0; max-width:70ch}
+  .cmp{display:flex; flex-wrap:wrap; gap:22px; margin-top:14px}
+  .cmp div{font-size:14px; color:var(--muted)}
+  .cmp b{display:block; font-size:20px; color:var(--ink); font-weight:600}
+  .swatch{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; margin:10px 0}
+  th,td{text-align:left; padding:7px 10px; border-bottom:1px solid var(--rule)}
+  th{color:var(--muted); font-weight:600; font-size:13px; letter-spacing:.03em}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  .bars{margin:14px 0 0}
+  .barrow{display:grid; grid-template-columns:170px 1fr 92px; gap:10px; align-items:center; margin:7px 0}
+  .barlabel{font-size:14px; color:var(--muted)}
+  .bartrack{position:relative; height:22px; background:#f1eee7; border-radius:4px; overflow:hidden}
+  .barfill{position:absolute; left:0; top:0; bottom:0; border-radius:4px}
+  .barpop{position:absolute; top:-3px; bottom:-3px; width:2px; background:#1c2b3a}
+  .barval{font-size:13.5px; color:var(--muted); font-variant-numeric:tabular-nums; text-align:right}
+  .note{font-size:13.5px; color:var(--muted); max-width:72ch}
+  .verdict-lead{font-size:21px; line-height:1.45; color:var(--ink); margin:14px 0 4px; max-width:64ch}
+  .verdicts{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0}
+  .verdict{background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:18px}
+  .verdict h3{margin:0 0 4px}
+  .tag{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#fff;
+       background:var(--tag); border-radius:4px; padding:2px 7px; display:inline-block;
+       margin-bottom:8px}
+  .tag.null{background:var(--tag)}
+  .tag-note{font-size:12.5px; color:var(--muted); margin-left:6px}
+  details{border:1px solid var(--rule); border-radius:8px; padding:10px 14px; margin:16px 0;
+          background:#fdfcfa}
+  summary{cursor:pointer; font-size:15px; color:#2c3a48}
+  details[open] summary{margin-bottom:8px; border-bottom:1px solid var(--rule); padding-bottom:8px}
+  blockquote{
+    margin:14px 0; padding:12px 18px; border-left:3px solid var(--rule);
+    color:#2c3a48; font-size:15px; white-space:pre-line;
+  }
+  .game-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:20px}
+  .reveal{border-radius:8px; padding:16px; font-size:15px}
+  .reveal.bad{background:#fdf2f2; border:1px solid #f0c9c9}
+  .reveal.good{background:#f1f7f3; border:1px solid #cce0d4}
+  .crossed{color:var(--warn); font-weight:600}
+  .ok{color:var(--ok)}
+  footer{border-top:1px solid var(--rule); margin-top:60px; padding-top:28px; font-size:14px; color:var(--muted)}
+  footer h2{font-size:18px; margin-top:28px}
+  footer ol, footer ul{max-width:76ch; padding-left:22px}
+  footer li{margin:9px 0}
+  code{background:#f1eee7; padding:1px 5px; border-radius:4px; font-size:13px}
+  @media (max-width:760px){
+    h1{font-size:32px}
+    .verdicts,.game-grid{grid-template-columns:1fr}
+    .barrow{grid-template-columns:120px 1fr 80px}
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">A causal readout on two randomised trials</p>
+  <h1>Who gets the letter?</h1>
+  <p class="standfirst">
+    Companies and campaigns pay to send letters, coupons and ads, and much of that money reaches
+    people who would have acted anyway. A better list would reach only the people the message
+    actually changes. Can a prediction model build that better list? I checked with two public
+    randomised trials, a 2006 Michigan voter mailing and Criteo's online ad experiment. Both went
+    through the same test, and every comparison was written down and committed in advance.
+  </p>
+  <ul class="labels">
+    <li>A re-analysis of Gerber, Green &amp; Larimer (2008); heterogeneity in this trial was first shown by Künzel et al. (2019).</li>
+    <li>One primary election, Michigan, August 2006.</li>
+    <li>Aggregates only; no individual records are shown or re-hosted.</li>
+    <li>Criteo panel: subsampled data, not real incrementality; features are anonymous.</li>
+  </ul>
+</header>
+
+<!-- ============================ the answer, first ============================ -->
+<section id="verdict">
+  <h2>The answer</h2>
+  <p class="verdict-lead">
+    In two public randomised trials, a targeting model did not beat the simple list.<br>
+    Ad trial: the simple rule won.<br>
+    Voter letter: no clear winner.
+  </p>
+
+  <div class="verdicts">
+    <div class="verdict">
+      <span class="tag" id="mich-tag">No clear winner</span><span class="tag-note" id="mich-outcome">(pre-registered outcome: null)</span>
+      <h3>Michigan: the letter</h3>
+      <p id="mich-card"></p>
+    </div>
+    <div class="verdict">
+      <span class="tag" id="criteo-tag">Simple rule won</span><span class="tag-note" id="criteo-outcome">(pre-registered outcome: negative)</span>
+      <h3>Criteo: the ad</h3>
+      <p id="criteo-card"></p>
+    </div>
+  </div>
+
+  <p>
+    For a business, the takeaway is to test a targeting model against the list you already have
+    before paying for it. In these two trials that list tied or won. In the ad trial the better
+    ranking was just who was likely to see the ad, which you can compute without any model, so that
+    is the first thing a buyer should check. The way to find this out is a trial with the
+    comparison written down first, and the rest of this page walks through one.
+  </p>
+  <p class="note">
+    "No clear winner" and "simple rule won" are plain readings of the two pre-registered outcome
+    categories, quoted in brackets beside them. Both results are reported whatever their sign. The
+    exact words for each possible outcome were fixed in advance, and the one that applies is quoted
+    below as written.
+  </p>
+</section>
+
+<!-- ============================ 1. pick a list ============================ -->
+<section id="pick">
+  <h2>1. You can afford to target <span data-val="michigan.picked_k_pct" id="k-head">20</span>% of the voters in the trial. Pick a list.</h2>
+  <p class="lede">
+    The letter is the trial where the people can be described, so start there. In the Michigan
+    trial,
+    <span data-val="michigan.n_test" data-fmt="int"></span> registered voters
+    in the held-out half either received the Neighbors letter or received nothing, at random.
+    Averaged over everyone, the letter moved turnout by
+    <b><span data-val="michigan.ate_pp" data-fmt="2"></span> percentage points</b>
+    (<span data-val="michigan.ate_per_1000" data-fmt="0"></span> extra votes per 1,000 people
+    mailed). The question here is whom to mail when you can only afford to mail some of
+    them.
+  </p>
+
+  <div class="card">
+    <div class="controls" role="group" aria-label="Choose a list">
+      <button class="pick" data-list="causal_forest" aria-pressed="true">Model's pick</button>
+      <button class="pick" data-list="likely_voter" aria-pressed="false">Usual list (likely voters)</button>
+      <button class="pick" data-list="random_expected" aria-pressed="false">Random</button>
+      <span class="note" id="list-explain"></span>
+    </div>
+
+    <div class="slider-row">
+      <label for="budget">Budget</label>
+      <input type="range" id="budget" min="5" max="50" step="5" value="20"
+             aria-label="Share of the trial population you can afford to mail">
+      <span class="budget-read">
+        <b id="k-label">20%</b> of the trial &middot; <span id="k-people"></span> letters
+      </span>
+    </div>
+
+    <div id="chart" role="img" aria-label="Extra votes per 1,000 people targeted, by budget, for the two lists and for random targeting"></div>
+
+    <div>
+      <div class="headline-num" id="headline">&nbsp;</div>
+      <div class="unit" id="headline-ci">&nbsp;</div>
+      <p class="plain-read" id="plain-read"></p>
+      <div class="cmp" id="compare"></div>
+    </div>
+  </div>
+
+  <p class="note">
+    Shaded bands are <span data-val="budget_curve.ci"></span>, resampled over households because
+    households, not people, were randomised together. Every budget from 5% to 50% is shown, so
+    none was picked after seeing the curve. The unit is
+    <span data-val="budget_curve.unit"></span>, one letter per person. Random targeting is drawn at
+    its average value, which is the trial's own effect and the same at every budget. The single
+    random list that was pre-registered is one draw from that, and it is in the block below.
+  </p>
+
+  <details>
+    <summary>The one random list that was pre-registered, and why it is not the line on the chart</summary>
+    <p class="note">
+      The plan fixed one random ordering in advance as the floor every other list has to beat. That
+      draw turned out to be unlucky: its targeting value is
+      <span id="draw-rate"></span>, which sits at the <span id="draw-pctile"></span> percentile of
+      <span id="draw-n"></span> fresh random orderings scored the same way, whose average is
+      <span id="draw-mean"></span> (post hoc, added after the results were known). I kept it because it was
+      pre-registered, and dropping an inconvenient pre-registered output is the habit this project
+      is meant to avoid. It is not what random targeting is worth, and both real lists look better
+      than they should when read against it.
+    </p>
+    <table id="random-draw-table"></table>
+  </details>
+
+  <h3>What the pre-registered test says</h3>
+  <p id="michigan-verdict"></p>
+
+  <details>
+    <summary>The three pre-registered tests in full, with the Holm correction</summary>
+    <table id="tests-table"></table>
+    <p class="note">
+      M1 is the headline: the model's targeting value minus the usual list's, as RATE-Qini on
+      doubly-robust scores, with a Holm correction over the family of three. The comparisons, the
+      budgets, the bands and all four possible wordings were written down in
+      <code>plans/prereg-michigan.md</code> and committed before any model or comparison used this
+      half of the data.
+    </p>
+    <p class="note">
+      Holm, in one line: the three p-values are sorted and compared against 0.05/3, then 0.05/2,
+      then 0.05, so the family as a whole still risks 5%. None of the three clears it here. M2's
+      own interval does exclude zero, but on this trial so does the interval of a single fixed
+      random ordering, so M2 is not evidence that the model's ranking beats noise.
+    </p>
+    <p class="note">
+      Every interval on this page is conditional on one fitted model per learner, because the
+      bootstrap resamples the trial and not the fitting. Refitting the rankers under ten fresh seeds moves M1 by
+      about a fifth of its standard error and never changes the reading (post hoc, added in the fix
+      pass; full numbers in <code>results/readout.md</code>).
+    </p>
+  </details>
+</section>
+
+<!-- ============================ 2. who got picked ============================ -->
+<section id="picked">
+  <h2>2. Who got picked</h2>
+  <p class="lede">
+    The two lists are statistically hard to tell apart, yet they mail very different people.
+    The bars show the marginal shares of the
+    <span data-val="who_picked.k_pct"></span>% list each method selects, one trait at a time,
+    against the whole trial population (the black line). They are fixed at the pre-registered
+    <span data-val="who_picked.k_pct"></span>% budget, so the slider above doesn't move them.
+  </p>
+  <div class="card">
+    <div class="controls" role="group" aria-label="Choose a list for the bars">
+      <button class="pick pick2" data-list="causal_forest" aria-pressed="true">Model's pick</button>
+      <button class="pick pick2" data-list="likely_voter" aria-pressed="false">Usual list (likely voters)</button>
+      <button class="pick pick2" data-list="random" aria-pressed="false">Random</button>
+    </div>
+    <div id="picked-bars"></div>
+  </div>
+  <p class="note" id="suppressed-note"></p>
+  <p class="note">
+    The three traits are shown separately and never crossed, because a cross would produce
+    groups small enough to identify people, and the marginals tell the same story. Read as shares
+    and nothing more, the usual list piles into people who already voted in four or five of the
+    previous five elections, while the model's list reaches more of the one-to-three bands, more
+    people aged 30 to 44 and more single-person households. The trial does not show that those
+    picks were more movable by the letter. That is the claim M1 tested, and M1 is the null above.
+    What you can say is narrower but still useful: on this trial you could reach a very different
+    population, including voters with little voting history, at no measurable cost in votes per
+    1,000 letters.
+  </p>
+</section>
+
+<!-- ============================ 3. same method, ad trial ============================ -->
+<section id="criteo">
+  <h2>3. Same method, ad trial</h2>
+  <p class="lede">
+    The same machinery (metric, doubly-robust scores, bootstrap and pre-registration) was run
+    on
+    <span data-val="criteo.n_test" data-fmt="int"></span> held-out rows of Criteo's public ad
+    trial, where the comparator is &ldquo;users most likely to see the ad&rdquo; instead of
+    &ldquo;likely voters&rdquo;. It gave a sharper version of the same answer: here the simple
+    rule won outright, and the interval around that result is narrow.
+  </p>
+
+  <h3>The words the plan committed to, and the correction</h3>
+  <p class="note">
+    The plan fixed in advance what a negative result would be called, so the verdict is quoted as
+    written, including a second sentence that the number does not support.
+  </p>
+  <blockquote id="criteo-wording"></blockquote>
+  <p>
+    <b>That second sentence does not follow from this number.</b> A negative result here is about
+    as likely whether or not the ad's effect varies beyond who sees the ad: in this project's own
+    simulation, at the largest size it could afford, the same negative result appeared in 95% of
+    runs of a simulated world where the effect <i>does</i> vary beyond exposure. So the test cannot
+    tell the two worlds apart, and the pre-registration was wrong to claim that a negative result
+    was unaffected by that limitation. I left that sentence in the committed plan unedited on purpose, so the
+    mistake stays visible. What the result does support, stated post hoc:
+  </p>
+  <blockquote>With library defaults and 1M training rows, these fitted uplift learners rank worse than an exposure classifier. Our own simulation shows that, at the sizes we could afford (20k-200k), this negative result also appears 95% of the time when the effect does vary beyond exposure (S6b), so it cannot tell us whether such variation exists.</blockquote>
+  <p class="note">
+    &ldquo;Add noise&rdquo; in the quoted wording only means that the fitted learners ranked
+    worse than the exposure classifier on the same scores. All three did beat random targeting, so
+    they found real signal, just less than the simple rule. The learner is econml's
+    <code>CausalForest</code> at library defaults, without grf's local centering. A centred version
+    fitted afterwards (post hoc) ranks slightly better and still loses.
+  </p>
+
+  <h3>Why the two trials differ</h3>
+  <ul>
+    <li>Michigan's features are readable. It has age, household size and five past elections, so an
+      uplift model can find a person-shaped pattern and a reader can check it. Criteo's twelve
+      features are anonymous random projections. None of them can be named, and nothing can be
+      said about a single user, because there is no user id.</li>
+    <li>Michigan has a real effect, and Criteo's data is subsampled. The Michigan letter moved turnout by
+      <span data-val="michigan.ate_pp" data-fmt="2"></span> points, a large and well-replicated
+      effect. Criteo deliberately subsampled its panel so the true incrementality cannot be
+      recovered. Every number from it is
+      <b>subsampled data, not real incrementality</b>, and the test is about how users are
+      ranked, not about the level.</li>
+    <li>Exposure works differently. Everyone assigned the letter in Michigan was mailed it; receipt was not
+      measured, so the Michigan effect is the effect of mailing. In Criteo, only
+      <span data-val="criteo.exposure_rate_pct" data-fmt="1"></span>% of the users who were bid
+      on ever saw the ad, so the strongest learnable signal in the file is plausibly who gets
+      shown an ad and not whom the ad moves. That is my reading of the result; for the reason
+      given above, the result itself can't prove it. Low exposure also makes the design expensive:
+      about 770 times more users must be screened than in a trial that enrolled only users who could see the
+      ad. That figure is an approximation, roughly 1 over the exposure rate squared, and it
+      has no interval, because it assumes that losing an auction does not itself change behaviour
+      and that outcome variance is the same in both populations, and this data can test neither
+      assumption.</li>
+  </ul>
+  <p class="note">
+    The full Criteo readout, including all twelve pre-registered comparisons, the five post hoc
+    checks added afterwards and the departures section, is in
+    <code>results/criteo_readout.md</code>. Michigan gives the readable answer, and Criteo gives the
+    warning that an uplift model can lose to the obvious list.
+    The same question of who should be written to exists in Canada, where many families entitled
+    to the Canada Learning Bond never claim it; that is the only mention here, since the Michigan
+    trial is American and neither trial is evidence about Canada.
+  </p>
+  <p>
+    Both results depend on writing the comparison down first and then looking only
+    once. <a href="#game">Would you have stopped this test early?</a>
+  </p>
+</section>
+
+<!-- ============================ 4. the game ============================ -->
+<section id="game">
+  <h2>4. Would you have stopped this test early?</h2>
+  <p class="lede">
+    Below is a live A/A test with two arms of <span data-val="design.users_per_arm_per_day" data-fmt="int"></span>
+    users each per day, both drawn from exactly the same
+    <span data-val="design.visit_rate_pct" data-fmt="2"></span>% rate (the marginal visit
+    rate of the Criteo trial). There is no winner to find. Watch it day by day and stop whenever
+    you would have declared one. The draws happen in your browser, so this is the one part of
+    the page whose numbers don't come from either trial.
+  </p>
+
+  <div class="card">
+    <div class="game-grid">
+      <div>
+        <table id="game-table">
+          <thead>
+            <tr><th>Day</th><th class="num">A visits</th><th class="num">B visits</th>
+                <th class="num">Gap</th><th class="num">z</th><th class="num">p</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="controls">
+          <button class="pick" id="next-day">Run the next day</button>
+          <button class="pick" id="stop-test">Stop and call it</button>
+          <button class="pick" id="new-test">New test</button>
+        </div>
+        <p class="note" id="game-status"></p>
+        <div class="reveal" id="reveal" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>What the simulation reproduced</h3>
+  <p id="peek-summary"></p>
+  <details>
+    <summary>The boundary, the two other design costs, and one gap left unexplained</summary>
+    <table id="obf-table"></table>
+    <p class="note">
+      The boundary is an O'Brien-Fleming shape, calibrated by simulation so that the whole
+      sequence of <span data-val="design.looks"></span> looks spends 5% in total. It is nearly
+      impossible to cross on day one and close to the ordinary 1.96 cutoff at the end. It was
+      calibrated to exactly 5% on one set of draws and then measured at 5.2% on another, about
+      four Monte Carlo standard errors apart. Calibration and evaluation don't share draws, and I
+      am disclosing the gap here instead of chasing it. The other two design costs are properties
+      of the Criteo trial's design, not results from it. Its 85/15 allocation needs
+      <span data-val="design.split_inflation" data-fmt="2"></span> times the users a 50/50 split
+      would need for the same sensitivity, and at the real arm sizes the smallest detectable
+      difference in visit rate is <span data-val="design.mde_pp" data-fmt="3"></span> percentage
+      points.
+    </p>
+  </details>
+</section>
+
+<!-- ============================ footer ============================ -->
+<footer>
+  <h2>Honesty labels</h2>
+  <ul>
+    <li>A re-analysis of Gerber, Green &amp; Larimer (2008); heterogeneity in this trial was first shown by Künzel et al. (2019).</li>
+    <li>One primary election, Michigan, August 2006. Nothing here transfers to another election, jurisdiction or mailer.</li>
+    <li>Aggregates only; no individual records are shown or re-hosted.</li>
+    <li>Criteo panel: subsampled data, not real incrementality; features are anonymous. There is no user id, so nothing here is a statement about a person.</li>
+    <li>Every trial result on this page comes from a pre-registered analysis of a held-out half, and
+      is reported whatever its sign. Three kinds of number on this page are not that, and each is
+      labelled where it appears: the design-cost and peeking figures, which are simulations or a
+      training-half rate, and are properties of the Criteo trial's design rather than results from
+      it; the stop-the-test game, whose draws are made in your browser as you play; and the lines
+      marked post hoc, which were computed later, after the results were known, and
+      which change no pre-registered estimate, interval or wording. The code that built the page
+      re-reads the result files and fails if a published group would fall under 100 people.</li>
+  </ul>
+
+  <details>
+    <summary>Never claimed, for the Michigan trial</summary>
+    <ul id="never-claimed"></ul>
+  </details>
+
+  <h2>The Neighbors mailing</h2>
+  <p>
+    The trial's largest effect came from a letter that listed the recipient's household and
+    their neighbours, with a record of who had voted in recent elections. It is quoted here
+    exactly as it was sent, and described rather than characterised.
+  </p>
+  <blockquote data-direct-quote="neighbors-mailer" id="mailer-quote"></blockquote>
+  <p class="note" id="mailer-description"></p>
+  <p class="note">
+    This trial did not measure backlash, annoyance, or any other harm, and no number on this
+    page speaks to it.
+  </p>
+
+  <h2>The six publishing rules</h2>
+  <p class="note">
+    Set before any of this was built, and checked by <code>python -m upl.demo check</code>,
+    which refuses to pass the page if one of them has gone missing.
+  </p>
+  <details>
+    <summary>The six publishing rules, in full</summary>
+    <ol id="rules">
+      <li>The voter file is never re-hosted. It is downloaded from Dataverse by DOI
+        (doi:10.60600/YU/CGMWNW) and checked against a SHA-256 hash before any run; no individual
+        record is committed, shown or republished anywhere on this page.</li>
+      <li>Aggregates only. Every published group holds at least 100 people, and nothing is keyed
+        to a household id, a geographic block, a year of birth or any other identifier. A group
+        that would have fallen under 100 is suppressed and counted, not shrunk to fit.</li>
+      <li>No linkage and no re-identification. Nothing here was joined to a voter file or to any
+        other dataset, and no attempt of any kind was made to identify a person.</li>
+      <li>Non-partisan wording. The Neighbors mailer is described and quoted exactly as it was
+        sent, and is not characterised here. This trial did not measure backlash, annoyance or any
+        other harm, so no number on this page speaks to it.</li>
+      <li>This is not a campaign targeting tool. The page evaluates a randomised trial published
+        in 2008 and run in 2006. It is not offered as, and must not be used as, a way of deciding
+        who receives political mail.</li>
+      <li>Canada is named in one line and one line only, after the Michigan trial has been named
+        and never as an opening. The same question of who should be written to exists at home,
+        but the Michigan trial is American and neither trial is evidence about Canada.</li>
+    </ol>
+  </details>
+
+  <h2>Sources and licences</h2>
+  <ul>
+    <li><b>Michigan.</b> Gerber, Green &amp; Larimer (2008), &ldquo;Social Pressure and Voter
+      Turnout: Evidence from a Large-Scale Field Experiment&rdquo;, American Political Science
+      Review 102(1). Data: Yale Dataverse, doi:10.60600/YU/CGMWNW, released CC0 1.0.</li>
+    <li><b>Criteo.</b> Diemert, Betlei, Renaudin &amp; Amini (2018), &ldquo;A Large Scale
+      Benchmark for Uplift Modeling&rdquo;, AdKDD &amp; TargetAd workshop, KDD 2018. Licence:
+      CC BY-NC-SA 4.0; published aggregates from it carry the same licence.</li>
+    <li><b>Code: MIT.</b> Built offline from result files under <code>results/</code>; no row,
+      feature vector, per-row score or trained model leaves the machine it was computed on.</li>
+  </ul>
+
+  <h2>Caveats carried forward</h2>
+  <ul id="caveats"></ul>
+</footer>
+
+</main>
+
+<script src="assets/bundle.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEMO_DATA;
+  if (!D) { document.body.insertAdjacentHTML("afterbegin",
+    "<p style='padding:20px;color:#8a2b2b'>assets/bundle.js is missing, run " +
+    "<code>python -m upl.demo build</code>.</p>"); return; }
+
+  // ---------------------------------------------------------------- formatting + binding
+  function fmt(v, how) {
+    if (v === null || v === undefined) return "";
+    if (how === "int") return Math.round(v).toLocaleString("en-US");
+    if (how === "pct1") return (v * 100).toFixed(1) + "%";
+    if (how === "sign1") return (v >= 0 ? "+" : "") + v.toFixed(1);
+    if (how === "sign2") return (v >= 0 ? "+" : "") + v.toFixed(2);
+    if (/^\d$/.test(how || "")) return Number(v).toFixed(Number(how));
+    return String(v);
+  }
+  function signed(v, dp) { return (v >= 0 ? "+" : "") + v.toFixed(dp === undefined ? 1 : dp); }
+  function resolve(path) {
+    return path.split(".").reduce(function (node, part) {
+      return (node === undefined || node === null) ? undefined : node[part];
+    }, D);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-val]"), function (el) {
+    el.textContent = fmt(resolve(el.getAttribute("data-val")), el.getAttribute("data-fmt"));
+  });
+
+  var COLOUR = {causal_forest: "#2f6f4f", likely_voter: "#a24b20", random: "#7b8794",
+                random_expected: "#7b8794"};
+  // Plain-word labels for the controls and the headline ("Uplift model" and "Likely voters"
+  // read as jargon to a non-technical reader). The payload's own labels stay the authority for anything that
+  // has to be precise about which random list is meant.
+  var NAME = D.budget_curve.list_labels;
+  var PLAIN = {
+    causal_forest: "Model's pick",
+    likely_voter: "Usual list (likely voters)",
+    random: NAME.random,
+    random_expected: D.budget_curve.random_expected.label
+  };
+  function label(name) {
+    return PLAIN[name] || NAME[name] || D.who_picked.list_labels[name] || name;
+  }
+  var EXPLAIN = {
+    causal_forest: "A causal forest, trained on the other half of the trial, ranked by how much" +
+      " the letter is predicted to move each person.",
+    likely_voter: "The list a campaign builds without a trial: people most likely to vote," +
+      " predicted from the same features on the no-letter arm.",
+    random_expected: "What random targeting is worth on average. A list drawn at random gets the" +
+      " trial's average effect whatever its size, so this line is flat."
+  };
+
+  // ---------------------------------------------------------------- 1. budget chart
+  // The drawn random series is random targeting's expectation, not the one
+  // pre-registered draw (which sat at the 2nd percentile of fresh draws and flattered both real
+  // lists). The draw itself is kept, in a <details> table below the chart.
+  var SERIES = ["causal_forest", "likely_voter", "random_expected"];
+  var expected = D.budget_curve.random_expected;
+  var rows = D.budget_curve.rows.filter(function (r) { return r.list !== "random"; });
+  expected.by_budget.forEach(function (r) {
+    rows.push({k_pct: r.k_pct, list: "random_expected", per_1000: r.per_1000,
+               ci_lo: r.ci_lo, ci_hi: r.ci_hi});
+  });
+  var drawRows = D.budget_curve.rows.filter(function (r) { return r.list === "random"; })
+    .sort(function (a, b) { return a.k_pct - b.k_pct; });
+
+  var state = {list: "causal_forest", k: D.michigan.picked_k_pct, bars: "causal_forest"};
+  var ks = D.michigan.budget_k_pct;
+
+  function byList(name) {
+    return rows.filter(function (r) { return r.list === name; })
+               .sort(function (a, b) { return a.k_pct - b.k_pct; });
+  }
+  function at(name, k) {
+    return rows.filter(function (r) { return r.list === name && r.k_pct === k; })[0];
+  }
+  function pairedAt(k) {
+    return D.budget_curve.paired.filter(function (p) { return p.k_pct === k; })[0];
+  }
+
+  var W = 700, H = 320, M = {t: 14, r: 16, b: 38, l: 52};
+  var yMax = Math.max.apply(null, rows.map(function (r) { return r.ci_hi; })) * 1.05;
+  var yMin = Math.min(0, Math.min.apply(null, rows.map(function (r) { return r.ci_lo; })));
+  function X(k) { return M.l + (k - ks[0]) / (ks[ks.length - 1] - ks[0]) * (W - M.l - M.r); }
+  function Y(v) { return M.t + (1 - (v - yMin) / (yMax - yMin)) * (H - M.t - M.b); }
+
+  function drawChart() {
+    var parts = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">'];
+    // y gridlines
+    var step = 25;
+    for (var g = Math.ceil(yMin / step) * step; g <= yMax; g += step) {
+      parts.push('<line x1="' + M.l + '" x2="' + (W - M.r) + '" y1="' + Y(g) + '" y2="' + Y(g) +
+                 '" stroke="#e2ddd4"/>');
+      parts.push('<text x="' + (M.l - 8) + '" y="' + (Y(g) + 4) + '" text-anchor="end" ' +
+                 'font-size="11" fill="#5b6b7b">' + g + '</text>');
+    }
+    // x ticks
+    ks.forEach(function (k) {
+      parts.push('<text x="' + X(k) + '" y="' + (H - 14) + '" text-anchor="middle" ' +
+                 'font-size="11" fill="#5b6b7b">' + k + '%</text>');
+    });
+    parts.push('<text x="' + M.l + '" y="' + (H - 1) + '" font-size="11" fill="#5b6b7b">' +
+               'budget (share of the trial population mailed)</text>');
+    // CI bands + lines
+    SERIES.forEach(function (name) {
+      var series = byList(name), sel = (name === state.list);
+      var up = series.map(function (r) { return X(r.k_pct) + "," + Y(r.ci_hi); });
+      var dn = series.slice().reverse().map(function (r) { return X(r.k_pct) + "," + Y(r.ci_lo); });
+      parts.push('<polygon points="' + up.concat(dn).join(" ") + '" fill="' + COLOUR[name] +
+                 '" opacity="' + (sel ? 0.16 : 0.07) + '"/>');
+      // the expectation is drawn dashed: it is a flat reference line, not a measured curve
+      var dash = (name === "random_expected") ? ' stroke-dasharray="6 4"' : '';
+      parts.push('<polyline points="' + series.map(function (r) {
+          return X(r.k_pct) + "," + Y(r.per_1000); }).join(" ") +
+        '" fill="none" stroke="' + COLOUR[name] + '" stroke-width="' + (sel ? 2.6 : 1.4) +
+        '" opacity="' + (sel ? 1 : 0.55) + '"' + dash + '/>');
+    });
+    // marker at the chosen budget
+    parts.push('<line x1="' + X(state.k) + '" x2="' + X(state.k) + '" y1="' + M.t + '" y2="' +
+               (H - M.b) + '" stroke="#16202b" stroke-dasharray="3 3" opacity="0.45"/>');
+    SERIES.forEach(function (name) {
+      var r = at(name, state.k);
+      if (!r) return;
+      parts.push('<circle cx="' + X(state.k) + '" cy="' + Y(r.per_1000) + '" r="' +
+                 (name === state.list ? 5 : 3.2) + '" fill="' + COLOUR[name] + '"/>');
+    });
+    parts.push('</svg>');
+    document.getElementById("chart").innerHTML = parts.join("");
+  }
+
+  function drawCard() {
+    var r = at(state.list, state.k);
+    var people = Math.round(D.michigan.n_test * state.k / 100);
+    document.getElementById("k-label").textContent = state.k + "%";
+    document.getElementById("k-head").textContent = state.k;
+    document.getElementById("k-people").textContent = people.toLocaleString("en-US");
+    document.getElementById("list-explain").textContent = EXPLAIN[state.list];
+    document.getElementById("headline").innerHTML =
+      '<span class="swatch" style="background:' + COLOUR[state.list] + '"></span>' +
+      r.per_1000.toFixed(1) + ' <span class="unit">extra votes per 1,000 people targeted</span>';
+    document.getElementById("headline-ci").textContent =
+      "95% interval " + r.ci_lo.toFixed(1) + " to " + r.ci_hi.toFixed(1) +
+      "  ·  " + label(state.list) + " at a " + state.k + "% budget  ·  about " +
+      Math.round(people * r.per_1000 / 1000).toLocaleString("en-US") + " extra votes in total";
+
+    // One plain sentence under the number, which is what the first screen was missing.
+    var p = pairedAt(state.k);
+    var plain;
+    if (state.list === "random_expected") {
+      plain = "This is what random targeting is worth on average. It is the same at every " +
+        "budget, because a list drawn at random gets the trial's average effect whatever its size. " +
+        "Both real lists are judged against this line and not against the single random draw.";
+    } else if (p) {
+      var covers = (p.ci_lo <= 0 && p.ci_hi >= 0);
+      plain = "At this budget, picking with the model instead of the usual list is worth " +
+        signed(p.per_1000, 1) + " extra votes per 1,000 (95% interval " + p.ci_lo.toFixed(1) +
+        " to " + p.ci_hi.toFixed(1) + ", post hoc). That interval " +
+        (covers ? "covers zero, so at this sample size the two lists cannot be told apart."
+                : "does not cover zero.") +
+        " For scale, mailing at all is worth " + D.michigan.ate_per_1000.toFixed(0) +
+        " extra votes per 1,000 in the same unit: the decision to mail matters more here than " +
+        "the choice between these two lists.";
+    } else {
+      plain = "";
+    }
+    document.getElementById("plain-read").textContent = plain;
+
+    document.getElementById("compare").innerHTML = SERIES.map(function (name) {
+      var v = at(name, state.k);
+      return '<div><span class="swatch" style="background:' + COLOUR[name] + '"></span>' +
+        label(name) + '<b>' + v.per_1000.toFixed(1) + '</b>' +
+        v.ci_lo.toFixed(1) + " to " + v.ci_hi.toFixed(1) + '</div>';
+    }).join("");
+  }
+
+  function selectList(name) {
+    state.list = name;
+    Array.prototype.forEach.call(document.querySelectorAll(".pick[data-list]:not(.pick2)"),
+      function (b) { b.setAttribute("aria-pressed", String(b.dataset.list === name)); });
+    drawChart(); drawCard();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".pick[data-list]:not(.pick2)"),
+    function (b) { b.addEventListener("click", function () { selectList(b.dataset.list); }); });
+  document.getElementById("budget").addEventListener("input", function (e) {
+    state.k = Number(e.target.value); drawChart(); drawCard();
+  });
+
+  // ---------------------------------------------------------------- the pre-registered draw
+  (function () {
+    var rc = D.michigan.random_check;
+    document.getElementById("draw-rate").textContent =
+      rc.preregistered_rate_qini.toFixed(6) + " in RATE-Qini units";
+    document.getElementById("draw-pctile").textContent = rc.percentile.toFixed(1) + "th";
+    document.getElementById("draw-n").textContent = rc.n_orderings.toLocaleString("en-US");
+    document.getElementById("draw-mean").textContent = signed(rc.mean, 6);
+    document.getElementById("random-draw-table").innerHTML =
+      "<thead><tr><th>Budget</th><th class='num'>" + NAME.random +
+      "</th><th class='num'>95% interval</th><th class='num'>" + expected.label +
+      "</th></tr></thead><tbody>" +
+      drawRows.map(function (r) {
+        return "<tr><td>" + r.k_pct + "%</td><td class='num'>" + r.per_1000.toFixed(1) +
+          "</td><td class='num'>" + r.ci_lo.toFixed(1) + " to " + r.ci_hi.toFixed(1) +
+          "</td><td class='num'>" + expected.per_1000.toFixed(1) + "</td></tr>";
+      }).join("") + "</tbody>";
+  })();
+
+  // ---------------------------------------------------------------- the verdict + tests
+  // Plain words for the pre-registered outcome categories, so the tag cannot read as an error
+  // ("NULL.") and cannot go stale if a category ever changes.
+  var PLAIN_OUTCOME = {
+    "positive": "The model won",
+    "null": "No clear winner",
+    "negative": "Simple rule won",
+    "near_uniform": "The nudge works on nearly everyone"
+  };
+  function outcomeNote(category) { return "(pre-registered outcome: " + category + ")"; }
+
+  (function () {
+    var m = D.michigan;
+    document.getElementById("michigan-verdict").innerHTML =
+      "<b>" + (PLAIN_OUTCOME[m.outcome] || m.outcome) + ".</b> " +
+      "The wording for this outcome, quoted as it was written down in advance: " +
+      "&ldquo;" + m.outcome_wording + "&rdquo;";
+
+    var head = "<thead><tr><th>Pre-registered test</th><th class='num'>estimate</th>" +
+      "<th class='num'>95% interval</th><th class='num'>p (Holm, 3)</th>" +
+      "<th>verdict</th></tr></thead><tbody>";
+    document.getElementById("tests-table").innerHTML = head + m.tests.map(function (t) {
+      return "<tr><td><b>" + t.name + "</b> &middot; " + t.comparator + "</td>" +
+        "<td class='num'>" + signed(t.estimate, 4) + "</td>" +
+        "<td class='num'>" + t.ci_lo.toFixed(4) + " to " + t.ci_hi.toFixed(4) + "</td>" +
+        "<td class='num'>" + t.p_holm.toFixed(3) + "</td>" +
+        "<td>" + (t.significant ? "significant" : "not significant") + "</td></tr>";
+    }).join("") + "</tbody>";
+  })();
+
+  // ---------------------------------------------------------------- 2. who got picked
+  var byTrait = {};
+  D.who_picked.rows.forEach(function (r) {
+    (byTrait[r.trait] = byTrait[r.trait] || []).push(r);
+  });
+  function bandLabel(trait, band) {
+    if (trait === "vote_history") return band + " of 5";
+    if (trait === "hh_size") return band === "1" ? "1 person" : band + " people";
+    return band;
+  }
+  function drawBars() {
+    var html = D.who_picked.traits.map(function (trait) {
+      var recs = byTrait[trait.key] || [];
+      var bands = [];
+      recs.forEach(function (r) { if (bands.indexOf(r.band) < 0) bands.push(r.band); });
+      bands.sort();
+      var max = Math.max.apply(null, recs.map(function (r) { return r.share; }));
+      var body = bands.map(function (band) {
+        var pick = recs.filter(function (r) {
+          return r.band === band && r.list === state.bars; })[0];
+        var pop = recs.filter(function (r) {
+          return r.band === band && r.list === "population"; })[0];
+        var pickShare = pick ? pick.share : null;
+        var popShare = pop ? pop.share : null;
+        var width = pickShare === null ? 0 : (pickShare / max * 100);
+        var mark = popShare === null ? "" :
+          '<span class="barpop" style="left:' + (popShare / max * 100) + '%"></span>';
+        return '<div class="barrow"><div class="barlabel">' +
+          bandLabel(trait.key, band) + '</div>' +
+          '<div class="bartrack"><span class="barfill" style="width:' + width + '%;background:' +
+          COLOUR[state.bars] + '"></span>' + mark + '</div>' +
+          '<div class="barval">' + (pickShare === null ? "suppressed" :
+            (pickShare * 100).toFixed(1) + "%") + '</div></div>';
+      }).join("");
+      return "<h3>" + trait.label + "</h3>" + '<div class="bars">' + body + "</div>";
+    }).join("");
+    document.getElementById("picked-bars").innerHTML = html +
+      '<p class="note" style="margin-top:14px"><span class="barpop" ' +
+      'style="position:relative;display:inline-block;height:11px;top:2px"></span> ' +
+      'the black line is the whole trial population.</p>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".pick2"), function (b) {
+    b.addEventListener("click", function () {
+      state.bars = b.dataset.list;
+      Array.prototype.forEach.call(document.querySelectorAll(".pick2"), function (o) {
+        o.setAttribute("aria-pressed", String(o.dataset.list === state.bars)); });
+      drawBars();
+    });
+  });
+  // Which bands are missing is worked out from the data rather than written down, so the
+  // sentence cannot go stale if the numbers are rebuilt. Which of a list's suppressed bands fell
+  // under the minimum and which is withheld as its complement is deliberately not said: saying
+  // it would hand back the value the complementary suppression exists to protect.
+  (function () {
+    var missing = [];
+    D.who_picked.traits.forEach(function (trait) {
+      var recs = byTrait[trait.key] || [];
+      var pop = recs.filter(function (r) { return r.list === "population"; });
+      pop.forEach(function (p) {
+        D.who_picked.lists.forEach(function (name) {
+          var hit = recs.filter(function (r) {
+            return r.band === p.band && r.list === name; })[0];
+          if (!hit) missing.push(label(name) + " / " + trait.label +
+            " = " + bandLabel(trait.key, p.band));
+        });
+      });
+    });
+    var n = D.who_picked.suppressed_cells;
+    var min = D.who_picked.min_cell;
+    var why = n === 1
+      ? " It held fewer than " + min + " people."
+      : " At least one of them held fewer than " + min + " people, and the others are withheld " +
+        "alongside it so that no suppressed value can be recovered by subtracting the published " +
+        "bars from the published list size. Which is which is not said, for the same reason.";
+    document.getElementById("suppressed-note").textContent = n === 0
+      ? "No group was suppressed: every bar here holds at least " + min + " people."
+      : n + " group" + (n === 1 ? " was" : "s were") + " suppressed, so a list's bars need not " +
+        "add to 100%" + (missing.length ? ": " + missing.join("; ") + "." : ".") + why +
+        " A suppressed group is counted and named, never quietly dropped.";
+  })();
+
+  // ---------------------------------------------------------------- 3. the two verdicts
+  (function () {
+    var m = D.michigan, c = D.criteo;
+    document.getElementById("mich-tag").textContent = PLAIN_OUTCOME[m.outcome] || m.outcome;
+    document.getElementById("mich-outcome").textContent = outcomeNote(m.outcome);
+    document.getElementById("mich-card").textContent =
+      "The model's list and the usual “likely voters” list cannot be told apart at this " +
+      "sample size: M1 = " + m.tests[0].estimate.toFixed(4) + " (95% interval " +
+      m.tests[0].ci_lo.toFixed(4) + " to " + m.tests[0].ci_hi.toFixed(4) +
+      ", Holm p = " + m.tests[0].p_holm.toFixed(2) + "), an interval that covers zero. They " +
+      "still mail visibly different people, and at a small budget the data cannot rule out a " +
+      "large gain for either of them.";
+    document.getElementById("criteo-tag").textContent =
+      PLAIN_OUTCOME[c.category] || c.category;
+    document.getElementById("criteo-outcome").textContent = outcomeNote(c.category);
+    document.getElementById("criteo-card").textContent =
+      "Ranking users by how likely they were to see the ad beat all three uplift models " +
+      "by a clear margin: Δ_exp = " + c.delta_exp.toFixed(5) + " (95% interval " +
+      c.ci_lo.toFixed(5) + " to " + c.ci_hi.toFixed(5) + "). At a 10% budget the model's pick " +
+      "gave " + c.uplift10_cf.toFixed(1) + " extra site visits per 1,000 against " +
+      c.uplift10_exposure.toFixed(1) + " from the simple rule. All three uplift models beat " +
+      "random targeting, and all three lost to the simple rule.";
+    document.getElementById("criteo-wording").textContent = c.wording;
+  })();
+
+  // ---------------------------------------------------------------- 4. the game
+  var G = D.design;
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function normCdf(z) {  // Abramowitz & Stegun 7.1.26 on |z|/sqrt(2)
+    var x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t
+      + 0.254829592) * t * Math.exp(-x * x);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  }
+  var game = null, tally = {tests: 0, called: 0};
+
+  function newGame() {
+    game = {rng: mulberry32((Math.random() * 1e9) | 0), day: 0, a: 0, b: 0, n: 0,
+            stopped: false, looks: []};
+    document.querySelector("#game-table tbody").innerHTML = "";
+    document.getElementById("reveal").hidden = true;
+    document.getElementById("next-day").disabled = false;
+    document.getElementById("stop-test").disabled = false;
+    status();
+    nextDay();
+  }
+  function draw(n, p) {
+    var c = 0;
+    for (var i = 0; i < n; i++) if (game.rng() < p) c++;
+    return c;
+  }
+  function nextDay() {
+    if (game.stopped || game.day >= G.looks) return;
+    game.day += 1;
+    game.n += G.users_per_arm_per_day;
+    game.a += draw(G.users_per_arm_per_day, G.visit_rate);
+    game.b += draw(G.users_per_arm_per_day, G.visit_rate);
+    var pa = game.a / game.n, pb = game.b / game.n, pool = (game.a + game.b) / (2 * game.n);
+    var se = Math.sqrt(pool * (1 - pool) * 2 / game.n);
+    var z = se > 0 ? (pb - pa) / se : 0;
+    var p = 2 * (1 - normCdf(Math.abs(z)));
+    game.looks.push({day: game.day, z: z, p: p});
+    var crossed = Math.abs(z) > G.naive_bound;
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + game.day + "</td>" +
+      "<td class='num'>" + game.a.toLocaleString("en-US") + "</td>" +
+      "<td class='num'>" + game.b.toLocaleString("en-US") + "</td>" +
+      "<td class='num'>" + ((pb - pa) * 100).toFixed(3) + " pp</td>" +
+      "<td class='num" + (crossed ? " crossed" : "") + "'>" + z.toFixed(2) + "</td>" +
+      "<td class='num" + (crossed ? " crossed" : "") + "'>" + p.toFixed(3) + "</td>";
+    document.querySelector("#game-table tbody").appendChild(tr);
+    if (game.day >= G.looks) {
+      document.getElementById("next-day").disabled = true;
+      if (!game.stopped) finish(false);
+    }
+    status();
+  }
+  function status() {
+    if (!game || !game.looks.length) return;
+    var last = game.looks[game.looks.length - 1];
+    document.getElementById("game-status").textContent =
+      "Day " + game.day + " of " + G.looks + ". " +
+      (game.n * 2).toLocaleString("en-US") + " users so far. " +
+      (Math.abs(last.z) > G.naive_bound
+        ? "The usual test says this gap is significant (p = " + last.p.toFixed(3) + ")."
+        : "Not significant yet (p = " + last.p.toFixed(3) + ").") +
+      (tally.tests ? "  You have run " + tally.tests + " test" +
+        (tally.tests === 1 ? "" : "s") + " and called a winner in " + tally.called + "." : "");
+  }
+  function finish(stoppedEarly) {
+    game.stopped = true;
+    document.getElementById("next-day").disabled = true;
+    document.getElementById("stop-test").disabled = true;
+    var last = game.looks[game.looks.length - 1];
+    var called = stoppedEarly && Math.abs(last.z) > G.naive_bound;
+    var obf = G.obf_bounds[game.day - 1];
+    tally.tests += 1;
+    // "called a winner" is the quantity the tally sentence names: stopping early while the
+    // gap is significant. Stopping early with nothing significant is not calling a winner,
+    // and every game here is an A/A test, so this is also the count of false winners.
+    if (called) tally.called += 1;
+    var el = document.getElementById("reveal");
+    el.className = "reveal " + (called ? "bad" : "good");
+    el.hidden = false;
+    el.innerHTML =
+      "<p><b>There was nothing to find.</b> Both arms were drawn from exactly the same " +
+      (G.visit_rate * 100).toFixed(2) + "% rate. Every gap you saw was noise.</p>" +
+      "<p>" + (called
+        ? "You stopped on day " + game.day + " with p = " + last.p.toFixed(3) +
+          " and declared a winner that does not exist."
+        : (stoppedEarly
+          ? "You stopped on day " + game.day + " without calling a winner. Good."
+          : "You ran all " + G.looks + " days. The final p-value was " +
+            last.p.toFixed(3) + ".")) + "</p>" +
+      "<p>On day " + game.day + " the O'Brien-Fleming boundary was z = " + obf.toFixed(2) +
+      ". Your |z| was " + Math.abs(last.z).toFixed(2) + ", so that boundary would " +
+      (Math.abs(last.z) > obf ? "<span class='crossed'>also have been crossed</span>"
+                              : "<span class='ok'>have held</span>") + ".</p>";
+    status();
+  }
+  document.getElementById("next-day").addEventListener("click", nextDay);
+  document.getElementById("stop-test").addEventListener("click", function () { finish(true); });
+  document.getElementById("new-test").addEventListener("click", newGame);
+
+  document.getElementById("peek-summary").innerHTML =
+    "That repeated testing inflates false positives, and that a group-sequential boundary holds " +
+    "them down, is a known result (Armitage and colleagues 1969; O'Brien and Fleming 1979). I " +
+    "reproduce it here to check this project's own simulation code, and it is not a finding " +
+    "about Criteo. In simulated A/A tests, checking a fixed 1.96 cutoff at " + G.looks +
+    " interim looks raises the false-positive rate from the nominal " +
+    (G.fpr_target * 100).toFixed(0) + "% to <b>" + (G.fpr_naive * 100).toFixed(1) + "%</b> (" +
+    (G.fpr_naive_criteo * 100).toFixed(1) + "% when the simulation is run on visit counts at " +
+    "Criteo's own arm sizes and rate rather than in the abstract). An O'Brien-Fleming boundary, " +
+    "which demands a larger gap the earlier you look, holds it at <b>" +
+    (G.fpr_obf * 100).toFixed(1) + "%</b> (" + (G.fpr_obf_criteo * 100).toFixed(1) + "%). " +
+    "Roughly one in five A/A tests watched this way will hand you a winner.";
+
+  document.getElementById("obf-table").innerHTML =
+    "<thead><tr><th>Look</th>" + G.obf_bounds.map(function (_, i) {
+      return "<th class='num'>" + (i + 1) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    "<tr><td>O'Brien-Fleming boundary (|z|)</td>" + G.obf_bounds.map(function (b) {
+      return "<td class='num'>" + b.toFixed(2) + "</td>"; }).join("") + "</tr>" +
+    "<tr><td>Naive cutoff</td>" + G.obf_bounds.map(function () {
+      return "<td class='num'>1.96</td>"; }).join("") + "</tr></tbody>";
+
+  // ---------------------------------------------------------------- footer lists
+  // The six rules are written into the page itself, not injected here: `upl.demo check`
+  // compares the static text against upl/demo.py's constants and fails if they drift.
+  document.getElementById("never-claimed").innerHTML =
+    D.michigan.never_claimed.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+  document.getElementById("caveats").innerHTML =
+    D.michigan.caveats.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+  document.getElementById("mailer-quote").textContent = D.labels.mailer_quote;
+  document.getElementById("mailer-description").textContent = D.labels.mailer_description;
+
+  // ---------------------------------------------------------------- go
+  drawChart(); drawCard(); drawBars(); newGame();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+{
+  "variant": "plain",
+  "label": "post hoc",
+  "finding": "the pre-registered CIs condition on one fitted model per learner (one refit moved Delta_exp by about 2.4 SE)",
+  "note": "The test-half AIPW scores, the cross-fitted nuisance behind them and the exposure comparator's definition are all unchanged; what varies across seeds is only the training sample and the fitted model. The spread is therefore the fit-to-fit variation the pre-registered bootstrap SE does not cover, not a second estimate of it.",
+  "learner": "econml CausalForest at library defaults, without grf's local centering -- the pre-registered learner",
+  "n_seeds": 5,
+  "seeds": [
+    20261301,
+    20261302,
+    20261303,
+    20261304,
+    20261305
+  ],
+  "seed_base": 20261301,
+  "sample_rows": 1000000,
+  "rankers": [
+    "causal_forest",
+    "t_learner",
+    "class_transform",
+    "exposure"
+  ],
+  "rate_method": "qini",
+  "n_rows": 6989796,
+  "n_clusters": 6177567,
+  "reference": {
+    "rate_qini": {
+      "prereg": 0.002027693314523952,
+      "exposure": 0.0030958646003480667
+    },
+    "p1": -0.0010681712858241145,
+    "learner": "econml CausalForest at library defaults, without grf's local centering -- the pre-registered learner"
+  },
+  "per_seed": [
+    {
+      "seed": 20261301,
+      "rate_qini": {
+        "causal_forest": 0.0020770158084809837,
+        "t_learner": 0.0021751318946616324,
+        "class_transform": 0.00215735591421448,
+        "exposure": 0.003093530451458631
+      },
+      "rho_cf": 0.26376222048515147,
+      "p1": -0.0010165146429776473,
+      "p2": -0.0009183985567969987,
+      "p3": -0.0009361745372441512
+    },
+    {
+      "seed": 20261302,
+      "rate_qini": {
+        "causal_forest": 0.002060819982830043,
+        "t_learner": 0.0023998199356907264,
+        "class_transform": 0.002050537920582312,
+        "exposure": 0.003084271683314271
+      },
+      "rho_cf": 0.25860605767714756,
+      "p1": -0.0010234517004842282,
+      "p2": -0.0006844517476235447,
+      "p3": -0.001033733762731959
+    },
+    {
+      "seed": 20261303,
+      "rate_qini": {
+        "causal_forest": 0.0020161191478631746,
+        "t_learner": 0.002421154348765095,
+        "class_transform": 0.002127770603469865,
+        "exposure": 0.0030867752370760055
+      },
+      "rho_cf": 0.26877051420264647,
+      "p1": -0.0010706560892128308,
+      "p2": -0.0006656208883109105,
+      "p3": -0.0009590046336061405
+    },
+    {
+      "seed": 20261304,
+      "rate_qini": {
+        "causal_forest": 0.0020798412386478127,
+        "t_learner": 0.0023803728202455615,
+        "class_transform": 0.0020527413430704946,
+        "exposure": 0.003090132915265718
+      },
+      "rho_cf": 0.2683155432738575,
+      "p1": -0.0010102916766179053,
+      "p2": -0.0007097600950201565,
+      "p3": -0.0010373915721952234
+    },
+    {
+      "seed": 20261305,
+      "rate_qini": {
+        "causal_forest": 0.0019611179365621547,
+        "t_learner": 0.0022413410301526603,
+        "class_transform": 0.0021196155135773517,
+        "exposure": 0.0030970387097953612
+      },
+      "rho_cf": 0.26408557858816617,
+      "p1": -0.0011359207732332065,
+      "p2": -0.0008556976796427009,
+      "p3": -0.0009774231962180096
+    }
+  ],
+  "spread": {
+    "p1": {
+      "mean": -0.0010513669765051636,
+      "sd": 5.2921031874489034e-05,
+      "min": -0.0011359207732332065,
+      "max": -0.0010102916766179053
+    },
+    "p2": {
+      "mean": -0.0007667857934788622,
+      "sd": 0.00011308947445653607,
+      "min": -0.0009183985567969987,
+      "max": -0.0006656208883109105
+    },
+    "p3": {
+      "mean": -0.0009887455403990966,
+      "sd": 4.5185185474667514e-05,
+      "min": -0.0010373915721952234,
+      "max": -0.0009361745372441512
+    },
+    "rho_cf": {
+      "mean": 0.2647079828453939,
+      "sd": 0.004124136198466941,
+      "min": 0.25860605767714756,
+      "max": 0.26877051420264647
+    },
+    "rate_qini": {
+      "causal_forest": {
+        "mean": 0.0020389828228768335,
+        "sd": 5.044419650472641e-05,
+        "min": 0.0019611179365621547,
+        "max": 0.0020798412386478127
+      },
+      "t_learner": {
+        "mean": 0.002323564005903135,
+        "sd": 0.00010881037705976186,
+        "min": 0.0021751318946616324,
+        "max": 0.002421154348765095
+      },
+      "class_transform": {
+        "mean": 0.0021016042589829,
+        "sd": 4.7730193290106704e-05,
+        "min": 0.002050537920582312,
+        "max": 0.00215735591421448
+      },
+      "exposure": {
+        "mean": 0.0030903497993819977,
+        "sd": 5.114345008959296e-06,
+        "min": 0.003084271683314271,
+        "max": 0.0030970387097953612
+      }
+    }
+  },
+  "criteo_label": "subsampled data, not real incrementality",
+  "citation": "Diemert, Betlei, Renaudin & Amini (2018), 'A Large Scale Benchmark for Uplift Modeling', AdKDD & TargetAd workshop, KDD 2018; CC BY-NC-SA 4.0",
+  "limit": null,
+  "smoke": false,
+  "scores_path": "data\\processed\\c1_scores.parquet",
+  "seconds": 2559.4,
+  "metrics": {
+    "fx_c1_refit_n_seeds": 5.0,
+    "fx_c1_refit_sample_rows": 1000000.0,
+    "fx_c1_refit_rows_scored": 6989796.0,
+    "fx_c1_refit_prereg_p1_delta_exp": -0.0010681712858241145,
+    "fx_c1_refit_prereg_rate_cf": 0.002027693314523952,
+    "fx_c1_refit_prereg_rate_exposure": 0.0030958646003480667,
+    "fx_c1_refit_p1_mean": -0.0010513669765051636,
+    "fx_c1_refit_p1_sd": 5.2921031874489034e-05,
+    "fx_c1_refit_p1_min": -0.0011359207732332065,
+    "fx_c1_refit_p1_max": -0.0010102916766179053,
+    "fx_c1_refit_p2_mean": -0.0007667857934788622,
+    "fx_c1_refit_p2_sd": 0.00011308947445653607,
+    "fx_c1_refit_p2_min": -0.0009183985567969987,
+    "fx_c1_refit_p2_max": -0.0006656208883109105,
+    "fx_c1_refit_p3_mean": -0.0009887455403990966,
+    "fx_c1_refit_p3_sd": 4.5185185474667514e-05,
+    "fx_c1_refit_p3_min": -0.0010373915721952234,
+    "fx_c1_refit_p3_max": -0.0009361745372441512,
+    "fx_c1_refit_rho_cf_mean": 0.2647079828453939,
+    "fx_c1_refit_rho_cf_sd": 0.004124136198466941,
+    "fx_c1_refit_rho_cf_min": 0.25860605767714756,
+    "fx_c1_refit_rho_cf_max": 0.26877051420264647,
+    "fx_c1_refit_rate_qini_causal_forest_mean": 0.0020389828228768335,
+    "fx_c1_refit_rate_qini_causal_forest_sd": 5.044419650472641e-05,
+    "fx_c1_refit_rate_qini_causal_forest_min": 0.0019611179365621547,
+    "fx_c1_refit_rate_qini_causal_forest_max": 0.0020798412386478127,
+    "fx_c1_refit_rate_qini_t_learner_mean": 0.002323564005903135,
+    "fx_c1_refit_rate_qini_t_learner_sd": 0.00010881037705976186,
+    "fx_c1_refit_rate_qini_t_learner_min": 0.0021751318946616324,
+    "fx_c1_refit_rate_qini_t_learner_max": 0.002421154348765095,
+    "fx_c1_refit_rate_qini_class_transform_mean": 0.0021016042589829,
+    "fx_c1_refit_rate_qini_class_transform_sd": 4.7730193290106704e-05,
+    "fx_c1_refit_rate_qini_class_transform_min": 0.002050537920582312,
+    "fx_c1_refit_rate_qini_class_transform_max": 0.00215735591421448,
+    "fx_c1_refit_rate_qini_exposure_mean": 0.0030903497993819977,
+    "fx_c1_refit_rate_qini_exposure_sd": 5.114345008959296e-06,
+    "fx_c1_refit_rate_qini_exposure_min": 0.003084271683314271,
+    "fx_c1_refit_rate_qini_exposure_max": 0.0030970387097953612
+  }
+}

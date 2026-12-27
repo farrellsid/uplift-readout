@@ -1,0 +1,33 @@
+{
+  "category": "negative",
+  "code": -1,
+  "wording": "The exposure ranker is the better targeting signal here, and the uplift models add noise. This is the result simulation S6a predicts when exposure drives all the variation.",
+  "reason": "Δ_exp = -0.001068 < 0 and significant after Holm (family of 9).",
+  "delta_exp": -0.0010681712858241145,
+  "ci_lo": -0.001207242783894033,
+  "ci_hi": -0.0009290997877541959,
+  "p_holm": 1.6257789679590895e-50,
+  "z": -15.05396345470121,
+  "n_test": 6989796,
+  "beats_random_of_3": 3,
+  "rate_qini": {
+    "causal_forest": 0.002027693314523952,
+    "t_learner": 0.0023145535252674853,
+    "class_transform": 0.0021378808939757216,
+    "exposure": 0.0030958646003480667,
+    "response": 0.003022894591970198,
+    "random": 6.963370221574642e-05
+  },
+  "uplift10_cf": 46.13543303679072,
+  "uplift10_cf_ci_lo": 43.92234949359067,
+  "uplift10_cf_ci_hi": 48.34851657999077,
+  "uplift10_exposure": 55.19670512853838,
+  "uplift10_diff": -9.06127209174766,
+  "uplift10_diff_ci_lo": -10.957606173407319,
+  "uplift10_diff_ci_hi": -7.164938010088002,
+  "exposure_rate_pct": 3.6002111217255433,
+  "dup_share_pct": 9.009883836380919,
+  "treat_auc": 0.50879172011219,
+  "label": "Criteo panel: subsampled data, not real incrementality; features are anonymous.",
+  "readout": "results/criteo_readout.md"
+}

@@ -1,0 +1,5 @@
+{
+  "clip_lo": 0.8458971858024598,
+  "clip_hi": 0.8753544330596924,
+  "method": "l2-logistic+isotonic"
+}

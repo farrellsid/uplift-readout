@@ -1,0 +1,72 @@
+{
+  "variant": "centred",
+  "label": "post hoc",
+  "finding": "the pre-registered 'grf' forest is econml CausalForest without grf's local centering",
+  "note": "The centred forest is fitted on the SAME 1M-row training sample as the pre-registered one (seed 20261222) and scored against the SAME fixed test-half AIPW scores and the same exposure ranking, so the difference between the two is the local centering and nothing else. Both Delta_exp lines are recomputed here with B = 200 resamples: they are a paired sensitivity, not a replacement for the pre-registered B = 500 rows.",
+  "learner": "econml CausalForestDML: grf-style local centering (LightGBM nuisances, 5-fold, discrete treatment) in front of the same honest causal forest",
+  "prereg_learner": "econml CausalForest at library defaults, without grf's local centering -- the pre-registered learner",
+  "B": 200,
+  "seed": 20261222,
+  "cv": 5,
+  "n_estimators": 100,
+  "rate_method": "qini",
+  "n_rows": 6989796,
+  "n_clusters": 6177567,
+  "rate_qini": {
+    "centred": 0.002203443457974851,
+    "prereg": 0.002027693314523952,
+    "exposure": 0.0030958646003480667
+  },
+  "delta_exp": {
+    "p1": {
+      "estimate": -0.0008924211423732157,
+      "se": 7.107585545014463e-05,
+      "z": -12.555897311699534,
+      "ci_lo": -0.0010317272592258741,
+      "ci_hi": -0.0007531150255205573
+    }
+  },
+  "prereg_delta_exp": {
+    "p1": {
+      "estimate": -0.0010681712858241145,
+      "se": 7.247966436057448e-05,
+      "z": -14.737530799123697,
+      "ci_lo": -0.0012102288175823918,
+      "ci_hi": -0.0009261137540658372
+    }
+  },
+  "centred_minus_prereg": {
+    "p1": {
+      "estimate": 0.00017575014345089885,
+      "se": 6.837630704391407e-05,
+      "z": 2.5703368761642085,
+      "ci_lo": 4.1735044248974865e-05,
+      "ci_hi": 0.00030976524265282284
+    }
+  },
+  "rho_vs_prereg": 0.6123698438581713,
+  "criteo_label": "subsampled data, not real incrementality",
+  "citation": "Diemert, Betlei, Renaudin & Amini (2018), 'A Large Scale Benchmark for Uplift Modeling', AdKDD & TargetAd workshop, KDD 2018; CC BY-NC-SA 4.0",
+  "sample_rows": 1000000,
+  "limit": null,
+  "smoke": false,
+  "scores_path": "data\\processed\\c1_scores.parquet",
+  "seconds": 1627.9,
+  "metrics": {
+    "fx_c1_centred_rows_scored": 6989796.0,
+    "fx_c1_centred_sample_rows": 1000000.0,
+    "fx_c1_centred_B": 200.0,
+    "fx_c1_centred_rate_cf": 0.002203443457974851,
+    "fx_c1_centred_rate_cf_prereg": 0.002027693314523952,
+    "fx_c1_centred_rate_exposure": 0.0030958646003480667,
+    "fx_c1_centred_rho_cf": 0.6123698438581713,
+    "fx_c1_centred_p1_delta_exp": -0.0008924211423732157,
+    "fx_c1_centred_p1_se": 7.107585545014463e-05,
+    "fx_c1_centred_p1_ci_lo": -0.0010317272592258741,
+    "fx_c1_centred_p1_ci_hi": -0.0007531150255205573,
+    "fx_c1_centred_prereg_p1_delta_exp": -0.0010681712858241145,
+    "fx_c1_centred_prereg_p1_se": 7.247966436057448e-05,
+    "fx_c1_centred_minus_prereg_p1_delta_exp": 0.00017575014345089885,
+    "fx_c1_centred_minus_prereg_p1_se": 6.837630704391407e-05
+  }
+}

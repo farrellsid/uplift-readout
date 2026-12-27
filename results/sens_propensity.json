@@ -1,0 +1,233 @@
+{
+  "label": "post hoc",
+  "finding": "the pre-registered logistic e-hat spans 0.845897-0.875354, so P10 compared two nearly identical flat propensities",
+  "note": "Both versions are scored on the same rows with the same primary outcome models and the same ranker priorities; only e changes. The raw difference in visit rates uses no propensity at all, so it is shared by both. IPW is the Horvitz-Thompson difference of inverse-probability-weighted means, with no outcome model; the self-normalised (Hajek) variant is reported beside it because clipping at 0.01 gives a single row a weight of 100.",
+  "B": 200,
+  "seed": 20261222,
+  "folds": 2,
+  "clip": [
+    0.01,
+    0.99
+  ],
+  "top_frac": 0.1,
+  "rate_method": "qini",
+  "n_rows": 6989796,
+  "n_clusters": 6177567,
+  "n_treated": 5941059,
+  "n_control": 1048737,
+  "treated_share": 0.8499617156208851,
+  "raw_difference": {
+    "estimate": 0.010430451840049156,
+    "se": 0.0002066252736882895,
+    "se_kind": "independent-rows SE of a difference in two means",
+    "visit_rate_treated": 0.04850768187961103,
+    "visit_rate_control": 0.03807723003956187
+  },
+  "propensity": {
+    "logistic": {
+      "auc": 0.5090478476780074,
+      "e_min": 0.8458971977233887,
+      "e_max": 0.8753544092178345,
+      "e_mean": 0.8494097704229006,
+      "e_sd": 0.004910759877397094,
+      "e_clipped_min": 0.8458971977233887,
+      "e_clipped_max": 0.8753544092178345,
+      "clipped_share": 0.0,
+      "top_decile_rows": 698979,
+      "top_decile_treated_share": 0.8669158873156418,
+      "rest_treated_share": 0.8480779205626232,
+      "top_decile_minus_rest": 0.01883796675301863,
+      "model": "L2-logistic + isotonic (A0), clipped to the pre-registered 1st/99th percentiles -- the pre-registered propensity"
+    },
+    "flexps": {
+      "auc": 0.5100834927163449,
+      "e_min": 0.4786876367732971,
+      "e_max": 0.9935202038824079,
+      "e_mean": 0.8499617589327777,
+      "e_sd": 0.009551099650500845,
+      "e_clipped_min": 0.4786876367732971,
+      "e_clipped_max": 0.99,
+      "clipped_share": 6.008759053912303e-06,
+      "top_decile_rows": 698979,
+      "top_decile_treated_share": 0.8689474218824886,
+      "rest_treated_share": 0.8478521947149313,
+      "top_decile_minus_rest": 0.021095227167557296,
+      "model": "LightGBM at library defaults, 2-fold cross-fit with folds grouped by the feature-vector hash, clipped to [0.01, 0.99]"
+    }
+  },
+  "estimators": {
+    "logistic": {
+      "ipw_ate": 0.008984380099556155,
+      "ipw_ate_hajek": 0.008790278822988572,
+      "aipw_ate": 0.007496344683364362
+    },
+    "flexps": {
+      "ipw_ate": 0.007461106178435088,
+      "ipw_ate_hajek": 0.0074659863819177275,
+      "aipw_ate": 0.007554222509362937
+    }
+  },
+  "arms": {
+    "logistic": {
+      "propensity_version": "L2-logistic + isotonic (A0), clipped to the pre-registered 1st/99th percentiles -- the pre-registered propensity",
+      "rate_qini": {
+        "causal_forest": 0.002027693314523952,
+        "t_learner": 0.0023145535252674853,
+        "class_transform": 0.0021378808939757216,
+        "exposure": 0.0030958646003480667
+      },
+      "delta_exp": {
+        "p1": {
+          "estimate": -0.0010681712858241145,
+          "se": 7.247966436057448e-05,
+          "z": -14.737530799123697,
+          "ci_lo": -0.0012102288175823918,
+          "ci_hi": -0.0009261137540658372
+        },
+        "p2": {
+          "estimate": -0.0007813110750805813,
+          "se": 7.256169466560958e-05,
+          "z": -10.767541726818042,
+          "ci_lo": -0.0009235293832823683,
+          "ci_hi": -0.0006390927668787944
+        },
+        "p3": {
+          "estimate": -0.0009579837063723451,
+          "se": 5.6206424482571574e-05,
+          "z": -17.04402504146827,
+          "ci_lo": -0.0010681462740579557,
+          "ci_hi": -0.0008478211386867344
+        }
+      }
+    },
+    "flexps": {
+      "propensity_version": "LightGBM at library defaults, 2-fold cross-fit with folds grouped by the feature-vector hash, clipped to [0.01, 0.99]",
+      "rate_qini": {
+        "causal_forest": 0.002047634687821106,
+        "t_learner": 0.0023400217708250837,
+        "class_transform": 0.0021649742576082313,
+        "exposure": 0.0031257251245847416
+      },
+      "delta_exp": {
+        "p1": {
+          "estimate": -0.0010780904367636355,
+          "se": 7.286222857282029e-05,
+          "z": -14.796286881153595,
+          "ci_lo": -0.0012208977805996885,
+          "ci_hi": -0.0009352830929275825
+        },
+        "p2": {
+          "estimate": -0.0007857033537596579,
+          "se": 7.354190235523824e-05,
+          "z": -10.683750740691764,
+          "ci_lo": -0.0009298428337304862,
+          "ci_hi": -0.0006415638737888295
+        },
+        "p3": {
+          "estimate": -0.0009607508669765103,
+          "se": 5.6953707129366186e-05,
+          "z": -16.8689786038727,
+          "ci_lo": -0.0010723780817361102,
+          "ci_hi": -0.0008491236522169105
+        }
+      }
+    }
+  },
+  "flexps_minus_logistic": {
+    "p1": {
+      "estimate": -9.919150939521025e-06,
+      "se": 6.956222282842096e-06,
+      "z": -1.4259393297403902,
+      "ci_lo": -2.355309608234653e-05,
+      "ci_hi": 3.714794203304481e-06
+    },
+    "p2": {
+      "estimate": -4.392278679076541e-06,
+      "se": 8.478040541232263e-06,
+      "z": -0.5180771025704642,
+      "ci_lo": -2.1008932799362244e-05,
+      "ci_hi": 1.2224375441209162e-05
+    },
+    "p3": {
+      "estimate": -2.767160604165257e-06,
+      "se": 7.599095807394939e-06,
+      "z": -0.36414340262330147,
+      "ci_lo": -1.766111470172866e-05,
+      "ci_hi": 1.2126793493398147e-05
+    }
+  },
+  "criteo_label": "subsampled data, not real incrementality",
+  "citation": "Diemert, Betlei, Renaudin & Amini (2018), 'A Large Scale Benchmark for Uplift Modeling', AdKDD & TargetAd workshop, KDD 2018; CC BY-NC-SA 4.0",
+  "metrics": {
+    "fx_c1_flexps_n_rows": 6989796,
+    "fx_c1_flexps_n_clusters": 6177567,
+    "fx_c1_flexps_B": 200,
+    "fx_c1_flexps_raw_diff": 0.010430451840049156,
+    "fx_c1_flexps_raw_diff_se": 0.0002066252736882895,
+    "fx_c1_logistic_auc": 0.5090478476780074,
+    "fx_c1_logistic_e_min": 0.8458971977233887,
+    "fx_c1_logistic_e_max": 0.8753544092178345,
+    "fx_c1_logistic_e_mean": 0.8494097704229006,
+    "fx_c1_logistic_e_sd": 0.004910759877397094,
+    "fx_c1_logistic_clipped_share": 0.0,
+    "fx_c1_logistic_top_decile_treated_share": 0.8669158873156418,
+    "fx_c1_logistic_rest_treated_share": 0.8480779205626232,
+    "fx_c1_logistic_top_decile_minus_rest": 0.01883796675301863,
+    "fx_c1_flexps_auc": 0.5100834927163449,
+    "fx_c1_flexps_e_min": 0.4786876367732971,
+    "fx_c1_flexps_e_max": 0.9935202038824079,
+    "fx_c1_flexps_e_mean": 0.8499617589327777,
+    "fx_c1_flexps_e_sd": 0.009551099650500845,
+    "fx_c1_flexps_clipped_share": 6.008759053912303e-06,
+    "fx_c1_flexps_top_decile_treated_share": 0.8689474218824886,
+    "fx_c1_flexps_rest_treated_share": 0.8478521947149313,
+    "fx_c1_flexps_top_decile_minus_rest": 0.021095227167557296,
+    "fx_c1_logistic_ipw_ate": 0.008984380099556155,
+    "fx_c1_logistic_ipw_ate_hajek": 0.008790278822988572,
+    "fx_c1_logistic_aipw_ate": 0.007496344683364362,
+    "fx_c1_flexps_ipw_ate": 0.007461106178435088,
+    "fx_c1_flexps_ipw_ate_hajek": 0.0074659863819177275,
+    "fx_c1_flexps_aipw_ate": 0.007554222509362937,
+    "fx_c1_logistic_rate_qini_causal_forest": 0.002027693314523952,
+    "fx_c1_logistic_rate_qini_t_learner": 0.0023145535252674853,
+    "fx_c1_logistic_rate_qini_class_transform": 0.0021378808939757216,
+    "fx_c1_logistic_rate_qini_exposure": 0.0030958646003480667,
+    "fx_c1_logistic_p1_delta_exp": -0.0010681712858241145,
+    "fx_c1_logistic_p1_delta_exp_se": 7.247966436057448e-05,
+    "fx_c1_logistic_p1_delta_exp_ci_lo": -0.0012102288175823918,
+    "fx_c1_logistic_p1_delta_exp_ci_hi": -0.0009261137540658372,
+    "fx_c1_logistic_p2_delta_exp": -0.0007813110750805813,
+    "fx_c1_logistic_p2_delta_exp_se": 7.256169466560958e-05,
+    "fx_c1_logistic_p2_delta_exp_ci_lo": -0.0009235293832823683,
+    "fx_c1_logistic_p2_delta_exp_ci_hi": -0.0006390927668787944,
+    "fx_c1_logistic_p3_delta_exp": -0.0009579837063723451,
+    "fx_c1_logistic_p3_delta_exp_se": 5.6206424482571574e-05,
+    "fx_c1_logistic_p3_delta_exp_ci_lo": -0.0010681462740579557,
+    "fx_c1_logistic_p3_delta_exp_ci_hi": -0.0008478211386867344,
+    "fx_c1_flexps_rate_qini_causal_forest": 0.002047634687821106,
+    "fx_c1_flexps_rate_qini_t_learner": 0.0023400217708250837,
+    "fx_c1_flexps_rate_qini_class_transform": 0.0021649742576082313,
+    "fx_c1_flexps_rate_qini_exposure": 0.0031257251245847416,
+    "fx_c1_flexps_p1_delta_exp": -0.0010780904367636355,
+    "fx_c1_flexps_p1_delta_exp_se": 7.286222857282029e-05,
+    "fx_c1_flexps_p1_delta_exp_ci_lo": -0.0012208977805996885,
+    "fx_c1_flexps_p1_delta_exp_ci_hi": -0.0009352830929275825,
+    "fx_c1_flexps_p2_delta_exp": -0.0007857033537596579,
+    "fx_c1_flexps_p2_delta_exp_se": 7.354190235523824e-05,
+    "fx_c1_flexps_p2_delta_exp_ci_lo": -0.0009298428337304862,
+    "fx_c1_flexps_p2_delta_exp_ci_hi": -0.0006415638737888295,
+    "fx_c1_flexps_p3_delta_exp": -0.0009607508669765103,
+    "fx_c1_flexps_p3_delta_exp_se": 5.6953707129366186e-05,
+    "fx_c1_flexps_p3_delta_exp_ci_lo": -0.0010723780817361102,
+    "fx_c1_flexps_p3_delta_exp_ci_hi": -0.0008491236522169105,
+    "fx_c1_flexps_minus_logistic_p1_delta_exp": -9.919150939521025e-06,
+    "fx_c1_flexps_minus_logistic_p1_delta_exp_se": 6.956222282842096e-06,
+    "fx_c1_flexps_minus_logistic_p2_delta_exp": -4.392278679076541e-06,
+    "fx_c1_flexps_minus_logistic_p2_delta_exp_se": 8.478040541232263e-06,
+    "fx_c1_flexps_minus_logistic_p3_delta_exp": -2.767160604165257e-06,
+    "fx_c1_flexps_minus_logistic_p3_delta_exp_se": 7.599095807394939e-06
+  },
+  "limit": null,
+  "scores_path": "data\\processed\\c1_scores.parquet",
+  "seconds": 2369.1
+}
